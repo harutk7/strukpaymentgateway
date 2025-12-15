@@ -1,0 +1,482 @@
+2025-12-16 01:26:17.906 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-12-16 01:26:17.942 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-12-16 01:26:17.948 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-12-16 01:26:17.955 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-12-16 01:26:17.955 +04:00 [INF] Database migrations applied successfully
+2025-12-16 01:26:17.987 +04:00 [INF] Starting StrukPaymentGateway API on port 7222
+2025-12-16 01:26:18.017 +04:00 [WRN] Overriding address(es) 'http://localhost:5234'. Binding to endpoints defined via IConfiguration and/or UseKestrel() instead.
+2025-12-16 01:26:18.025 +04:00 [INF] Now listening on: http://localhost:7222
+2025-12-16 01:26:18.025 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-16 01:26:18.025 +04:00 [INF] Hosting environment: Development
+2025-12-16 01:26:18.025 +04:00 [INF] Content root path: C:\Users\MGTSM 2025\Downloads\StrukPaymentGateway\src\API
+2025-12-16 01:26:27.703 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/health - null null
+2025-12-16 01:26:27.782 +04:00 [INF] Executing endpoint 'HTTP: GET /health'
+2025-12-16 01:26:27.790 +04:00 [INF] Setting HTTP status code 200.
+2025-12-16 01:26:27.813 +04:00 [INF] Writing value of type '<>f__AnonymousType3`3' as Json.
+2025-12-16 01:26:27.836 +04:00 [INF] Executed endpoint 'HTTP: GET /health'
+2025-12-16 01:26:27.838 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/health - 200 null application/json; charset=utf-8 136.4239ms
+2025-12-16 01:26:31.393 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/swagger/index.html - null null
+2025-12-16 01:26:31.443 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/swagger/index.html - 200 null text/html;charset=utf-8 50.1303ms
+2025-12-16 01:26:37.056 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 241
+2025-12-16 01:26:37.059 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:26:37.085 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:26:37.250 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@p0='?' (Size = 32), @p1='?' (DbType = Decimal), @p2='?' (Size = 4), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 3), @p6='?' (Size = 16), @p7='?' (Size = 10), @p8='?' (Size = 12), @p9='?', @p10='?' (Size = 10), @p11='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Transactions" ("TransactionId", "Amount", "CardLast4", "CompletedAt", "CreatedAt", "Currency", "CustomerEmail", "CustomerId", "Description", "MetadataJson", "PaymentMethodType", "Status")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+2025-12-16 01:26:37.259 +04:00 [INF] Payment created with ID: a5f506e31e534eeca749d9ed97bfb68f
+2025-12-16 01:26:37.271 +04:00 [INF] Sending webhook payment.created for transaction a5f506e31e534eeca749d9ed97bfb68f to https://webhook.site/your-unique-url
+2025-12-16 01:26:37.275 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:26:37.280 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:26:37.651 +04:00 [INF] Received HTTP response headers after 369.2022ms - 404
+2025-12-16 01:26:37.652 +04:00 [INF] End processing HTTP request after 379.9491ms - 404
+2025-12-16 01:26:37.653 +04:00 [INF] Webhook sent with status "NotFound" for transaction a5f506e31e534eeca749d9ed97bfb68f
+2025-12-16 01:26:37.658 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='?' (Size = 32), @p0='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "Status" = @p0
+WHERE "TransactionId" = @p1
+RETURNING 1;
+2025-12-16 01:26:38.681 +04:00 [INF] Payment succeeded for transaction a5f506e31e534eeca749d9ed97bfb68f
+2025-12-16 01:26:38.683 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p2='?' (Size = 32), @p0='?' (DbType = DateTime), @p1='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "CompletedAt" = @p0, "Status" = @p1
+WHERE "TransactionId" = @p2
+RETURNING 1;
+2025-12-16 01:26:38.688 +04:00 [INF] Sending webhook payment.succeeded for transaction a5f506e31e534eeca749d9ed97bfb68f to https://webhook.site/your-unique-url
+2025-12-16 01:26:38.688 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:26:38.688 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:26:38.764 +04:00 [INF] Received HTTP response headers after 76.3885ms - 404
+2025-12-16 01:26:38.765 +04:00 [INF] End processing HTTP request after 76.6958ms - 404
+2025-12-16 01:26:38.765 +04:00 [INF] Webhook sent with status "NotFound" for transaction a5f506e31e534eeca749d9ed97bfb68f
+2025-12-16 01:26:38.765 +04:00 [INF] Payment created successfully: a5f506e31e534eeca749d9ed97bfb68f
+2025-12-16 01:26:38.768 +04:00 [INF] Executing CreatedAtActionResult, writing value of type 'Application.DTOs.PaymentResponseDto'.
+2025-12-16 01:26:38.777 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 1689.7315ms
+2025-12-16 01:26:38.777 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:26:38.781 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 201 null application/json; charset=utf-8 1725.0527ms
+2025-12-16 01:26:42.283 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/api/payments/a5f506e31e534eeca749d9ed97bfb68f - null null
+2025-12-16 01:26:42.284 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.GetPayment (API)'
+2025-12-16 01:26:42.288 +04:00 [INF] Route matched with {action = "GetPayment", controller = "Payments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPayment(System.String) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:26:42.478 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__transactionId_0='?' (Size = 32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."TransactionId" = @__transactionId_0
+LIMIT 1
+2025-12-16 01:26:42.492 +04:00 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.PaymentResponseDto'.
+2025-12-16 01:26:42.492 +04:00 [INF] Executed action API.Controllers.PaymentsController.GetPayment (API) in 204.3316ms
+2025-12-16 01:26:42.492 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.GetPayment (API)'
+2025-12-16 01:26:42.493 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/api/payments/a5f506e31e534eeca749d9ed97bfb68f - 200 null application/json; charset=utf-8 209.81ms
+2025-12-16 01:26:46.257 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/api/payments?status=Succeeded&page=1&pageSize=10 - null null
+2025-12-16 01:26:46.257 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.GetPayments (API)'
+2025-12-16 01:26:46.267 +04:00 [INF] Route matched with {action = "GetPayments", controller = "Payments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPayments(System.String, Int32, Int32) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:26:46.302 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__statusEnum_0='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Transactions" AS "t"
+WHERE "t"."Status" = @__statusEnum_0
+2025-12-16 01:26:46.311 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__statusEnum_0='?' (Size = 9), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."Status" = @__statusEnum_0
+ORDER BY "t"."CreatedAt" DESC
+LIMIT @__p_2 OFFSET @__p_1
+2025-12-16 01:26:46.311 +04:00 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TransactionListDto'.
+2025-12-16 01:26:46.315 +04:00 [INF] Executed action API.Controllers.PaymentsController.GetPayments (API) in 48.2776ms
+2025-12-16 01:26:46.315 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.GetPayments (API)'
+2025-12-16 01:26:46.315 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/api/payments?status=Succeeded&page=1&pageSize=10 - 200 null application/json; charset=utf-8 58.5961ms
+2025-12-16 01:26:50.348 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/swagger/v1/swagger.json - null null
+2025-12-16 01:26:50.426 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 77.5165ms
+2025-12-16 01:32:50.056 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-12-16 01:32:50.092 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-12-16 01:32:50.101 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-12-16 01:32:50.122 +04:00 [INF] No migrations were applied. The database is already up to date.
+2025-12-16 01:32:50.123 +04:00 [INF] Database migrations applied successfully
+2025-12-16 01:32:50.171 +04:00 [INF] User profile is available. Using 'C:\Users\MGTSM 2025\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-12-16 01:32:50.195 +04:00 [INF] Starting StrukPaymentGateway API on port 7222
+2025-12-16 01:32:50.203 +04:00 [INF] Creating key {7b6d048a-ab10-42d2-8354-126277f43c57} with creation date 2025-12-15 21:32:50Z, activation date 2025-12-15 21:32:50Z, and expiration date 2026-03-15 21:32:50Z.
+2025-12-16 01:32:50.210 +04:00 [INF] Writing data to file 'C:\Users\MGTSM 2025\AppData\Local\ASP.NET\DataProtection-Keys\key-7b6d048a-ab10-42d2-8354-126277f43c57.xml'.
+2025-12-16 01:32:50.261 +04:00 [WRN] Overriding address(es) 'http://localhost:5234'. Binding to endpoints defined via IConfiguration and/or UseKestrel() instead.
+2025-12-16 01:32:50.266 +04:00 [INF] Now listening on: http://localhost:7222
+2025-12-16 01:32:50.267 +04:00 [INF] Now listening on: http://localhost:7223
+2025-12-16 01:32:50.267 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-16 01:32:50.267 +04:00 [INF] Hosting environment: Development
+2025-12-16 01:32:50.267 +04:00 [INF] Content root path: C:\Users\MGTSM 2025\Downloads\StrukPaymentGateway\src\API
+2025-12-16 01:33:02.077 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7223/ - null null
+2025-12-16 01:33:02.111 +04:00 [INF] Executing endpoint '/Index'
+2025-12-16 01:33:02.125 +04:00 [INF] Route matched with {page = "/Index", action = "", controller = ""}. Executing page /Index
+2025-12-16 01:33:02.132 +04:00 [INF] Executing handler method API.Pages.IndexModel.OnGetAsync - ModelState is "Valid"
+2025-12-16 01:33:02.338 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."CreatedAt" >= @__today_0
+2025-12-16 01:33:02.412 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+2025-12-16 01:33:02.445 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", COALESCE("t"."CustomerEmail", "t"."CustomerId"), "t"."Amount", "t"."Currency", "t"."Status", "t"."CreatedAt"
+FROM "Transactions" AS "t"
+ORDER BY "t"."CreatedAt" DESC
+LIMIT @__p_0
+2025-12-16 01:33:02.446 +04:00 [INF] Executed handler method OnGetAsync, returned result .
+2025-12-16 01:33:02.448 +04:00 [INF] Executing an implicit handler method - ModelState is "Valid"
+2025-12-16 01:33:02.449 +04:00 [INF] Executed an implicit handler method, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-12-16 01:33:02.472 +04:00 [INF] Executed page /Index in 343.9153ms
+2025-12-16 01:33:02.473 +04:00 [INF] Executed endpoint '/Index'
+2025-12-16 01:33:02.477 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7223/ - 200 null text/html; charset=utf-8 400.9795ms
+2025-12-16 01:33:06.665 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7223/Transactions - null null
+2025-12-16 01:33:06.667 +04:00 [INF] Executing endpoint '/Transactions'
+2025-12-16 01:33:06.673 +04:00 [INF] Route matched with {page = "/Transactions", action = "", controller = ""}. Executing page /Transactions
+2025-12-16 01:33:06.680 +04:00 [INF] Executing handler method API.Pages.TransactionsModel.OnGetAsync - ModelState is "Valid"
+2025-12-16 01:33:06.722 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+ORDER BY "t"."CreatedAt" DESC
+LIMIT @__p_0
+2025-12-16 01:33:06.723 +04:00 [INF] Executed handler method OnGetAsync, returned result .
+2025-12-16 01:33:06.723 +04:00 [INF] Executing an implicit handler method - ModelState is "Valid"
+2025-12-16 01:33:06.723 +04:00 [INF] Executed an implicit handler method, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-12-16 01:33:06.732 +04:00 [INF] Executed page /Transactions in 58.6787ms
+2025-12-16 01:33:06.732 +04:00 [INF] Executed endpoint '/Transactions'
+2025-12-16 01:33:06.732 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7223/Transactions - 200 null text/html; charset=utf-8 67.7349ms
+2025-12-16 01:33:10.347 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7223/Transactions/a5f506e31e534eeca749d9ed97bfb68f - null null
+2025-12-16 01:33:10.349 +04:00 [INF] Executing endpoint '/TransactionDetails'
+2025-12-16 01:33:10.352 +04:00 [INF] Route matched with {page = "/TransactionDetails", action = "", controller = ""}. Executing page /TransactionDetails
+2025-12-16 01:33:10.355 +04:00 [INF] Executing handler method API.Pages.TransactionDetailsModel.OnGetAsync - ModelState is "Valid"
+2025-12-16 01:33:10.365 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__id_0='?' (Size = 32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."TransactionId" = @__id_0
+LIMIT 1
+2025-12-16 01:33:10.370 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__id_0='?' (Size = 32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "w"."DeliveryId", "w"."EventType", "w"."PayloadJson", "w"."ResponseStatus", "w"."SentAt", "w"."TransactionId", "w"."WebhookUrl"
+FROM "WebhookDeliveries" AS "w"
+WHERE "w"."TransactionId" = @__id_0
+ORDER BY "w"."SentAt"
+2025-12-16 01:33:10.370 +04:00 [INF] Executed handler method OnGetAsync, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-12-16 01:33:10.375 +04:00 [INF] Executed page /TransactionDetails in 22.6949ms
+2025-12-16 01:33:10.375 +04:00 [INF] Executed endpoint '/TransactionDetails'
+2025-12-16 01:33:10.375 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7223/Transactions/a5f506e31e534eeca749d9ed97bfb68f - 200 null text/html; charset=utf-8 27.949ms
+2025-12-16 01:33:15.851 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/health - null null
+2025-12-16 01:33:15.852 +04:00 [INF] Executing endpoint 'HTTP: GET /health'
+2025-12-16 01:33:15.855 +04:00 [INF] Setting HTTP status code 200.
+2025-12-16 01:33:15.881 +04:00 [INF] Writing value of type '<>f__AnonymousType3`3' as Json.
+2025-12-16 01:33:15.892 +04:00 [INF] Executed endpoint 'HTTP: GET /health'
+2025-12-16 01:33:15.893 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/health - 200 null application/json; charset=utf-8 41.1519ms
+2025-12-16 01:33:20.227 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/swagger/index.html - null null
+2025-12-16 01:33:20.270 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/swagger/index.html - 200 null text/html;charset=utf-8 42.1713ms
+2025-12-16 01:35:41.684 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/health - null null
+2025-12-16 01:35:41.684 +04:00 [INF] Executing endpoint 'HTTP: GET /health'
+2025-12-16 01:35:41.685 +04:00 [INF] Setting HTTP status code 200.
+2025-12-16 01:35:41.687 +04:00 [INF] Writing value of type '<>f__AnonymousType3`3' as Json.
+2025-12-16 01:35:41.688 +04:00 [INF] Executed endpoint 'HTTP: GET /health'
+2025-12-16 01:35:41.688 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/health - 200 null application/json; charset=utf-8 4.0577ms
+2025-12-16 01:36:01.972 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 337
+2025-12-16 01:36:01.973 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:01.978 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:36:02.095 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[@p0='?' (Size = 32), @p1='?' (DbType = Decimal), @p2='?' (Size = 4), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 3), @p6='?' (Size = 16), @p7='?' (Size = 13), @p8='?' (Size = 23), @p9='?', @p10='?' (Size = 10), @p11='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Transactions" ("TransactionId", "Amount", "CardLast4", "CompletedAt", "CreatedAt", "Currency", "CustomerEmail", "CustomerId", "Description", "MetadataJson", "PaymentMethodType", "Status")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+2025-12-16 01:36:02.099 +04:00 [INF] Payment created with ID: 1f4ac9a65a854767940bfe90a47ac1f5
+2025-12-16 01:36:02.119 +04:00 [INF] Sending webhook payment.created for transaction 1f4ac9a65a854767940bfe90a47ac1f5 to https://webhook.site/your-unique-url
+2025-12-16 01:36:02.121 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:02.124 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:02.420 +04:00 [INF] Received HTTP response headers after 294.3405ms - 404
+2025-12-16 01:36:02.420 +04:00 [INF] End processing HTTP request after 299.8741ms - 404
+2025-12-16 01:36:02.421 +04:00 [INF] Webhook sent with status "NotFound" for transaction 1f4ac9a65a854767940bfe90a47ac1f5
+2025-12-16 01:36:02.423 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p1='?' (Size = 32), @p0='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "Status" = @p0
+WHERE "TransactionId" = @p1
+RETURNING 1;
+2025-12-16 01:36:03.154 +04:00 [INF] Payment succeeded for transaction 1f4ac9a65a854767940bfe90a47ac1f5
+2025-12-16 01:36:03.155 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p2='?' (Size = 32), @p0='?' (DbType = DateTime), @p1='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "CompletedAt" = @p0, "Status" = @p1
+WHERE "TransactionId" = @p2
+RETURNING 1;
+2025-12-16 01:36:03.159 +04:00 [INF] Sending webhook payment.succeeded for transaction 1f4ac9a65a854767940bfe90a47ac1f5 to https://webhook.site/your-unique-url
+2025-12-16 01:36:03.159 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:03.159 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:03.233 +04:00 [INF] Received HTTP response headers after 73.4471ms - 404
+2025-12-16 01:36:03.233 +04:00 [INF] End processing HTTP request after 73.7632ms - 404
+2025-12-16 01:36:03.233 +04:00 [INF] Webhook sent with status "NotFound" for transaction 1f4ac9a65a854767940bfe90a47ac1f5
+2025-12-16 01:36:03.234 +04:00 [INF] Payment created successfully: 1f4ac9a65a854767940bfe90a47ac1f5
+2025-12-16 01:36:03.238 +04:00 [INF] Executing CreatedAtActionResult, writing value of type 'Application.DTOs.PaymentResponseDto'.
+2025-12-16 01:36:03.254 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 1275.8838ms
+2025-12-16 01:36:03.255 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:03.256 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 201 null application/json; charset=utf-8 1283.6822ms
+2025-12-16 01:36:08.143 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 329
+2025-12-16 01:36:08.143 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:08.144 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:36:08.155 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 32), @p1='?' (DbType = Decimal), @p2='?' (Size = 4), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 3), @p6='?' (Size = 16), @p7='?' (Size = 13), @p8='?' (Size = 18), @p9='?', @p10='?' (Size = 10), @p11='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Transactions" ("TransactionId", "Amount", "CardLast4", "CompletedAt", "CreatedAt", "Currency", "CustomerEmail", "CustomerId", "Description", "MetadataJson", "PaymentMethodType", "Status")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+2025-12-16 01:36:08.155 +04:00 [INF] Payment created with ID: 26cdedf0ff884e7cb25147108ec2f326
+2025-12-16 01:36:08.155 +04:00 [INF] Sending webhook payment.created for transaction 26cdedf0ff884e7cb25147108ec2f326 to https://webhook.site/your-unique-url
+2025-12-16 01:36:08.155 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:08.155 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:08.227 +04:00 [INF] Received HTTP response headers after 72.022ms - 404
+2025-12-16 01:36:08.227 +04:00 [INF] End processing HTTP request after 72.2148ms - 404
+2025-12-16 01:36:08.227 +04:00 [INF] Webhook sent with status "NotFound" for transaction 26cdedf0ff884e7cb25147108ec2f326
+2025-12-16 01:36:08.228 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p1='?' (Size = 32), @p0='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "Status" = @p0
+WHERE "TransactionId" = @p1
+RETURNING 1;
+2025-12-16 01:36:09.132 +04:00 [WRN] Payment failed for transaction 26cdedf0ff884e7cb25147108ec2f326: Card was declined
+2025-12-16 01:36:09.133 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p3='?' (Size = 32), @p0='?' (DbType = DateTime), @p1='?' (Size = 97), @p2='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "CompletedAt" = @p0, "MetadataJson" = @p1, "Status" = @p2
+WHERE "TransactionId" = @p3
+RETURNING 1;
+2025-12-16 01:36:09.136 +04:00 [INF] Sending webhook payment.failed for transaction 26cdedf0ff884e7cb25147108ec2f326 to https://webhook.site/your-unique-url
+2025-12-16 01:36:09.136 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:09.136 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:09.208 +04:00 [INF] Received HTTP response headers after 72.056ms - 404
+2025-12-16 01:36:09.209 +04:00 [INF] End processing HTTP request after 72.2833ms - 404
+2025-12-16 01:36:09.209 +04:00 [INF] Webhook sent with status "NotFound" for transaction 26cdedf0ff884e7cb25147108ec2f326
+2025-12-16 01:36:09.209 +04:00 [INF] Payment created successfully: 26cdedf0ff884e7cb25147108ec2f326
+2025-12-16 01:36:09.209 +04:00 [INF] Executing CreatedAtActionResult, writing value of type 'Application.DTOs.PaymentResponseDto'.
+2025-12-16 01:36:09.209 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 1065.7511ms
+2025-12-16 01:36:09.209 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:09.210 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 201 null application/json; charset=utf-8 1066.5189ms
+2025-12-16 01:36:14.796 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 340
+2025-12-16 01:36:14.796 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:14.796 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:36:14.801 +04:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-12-16 01:36:14.813 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 16.5458ms
+2025-12-16 01:36:14.813 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:14.813 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 400 null application/json; charset=utf-8 16.9167ms
+2025-12-16 01:36:21.511 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 340
+2025-12-16 01:36:21.511 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:21.512 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:36:21.513 +04:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-12-16 01:36:21.513 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 1.5465ms
+2025-12-16 01:36:21.513 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:21.513 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 400 null application/json; charset=utf-8 2.0604ms
+2025-12-16 01:36:28.894 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 340
+2025-12-16 01:36:28.894 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:28.895 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:36:28.900 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 32), @p1='?' (DbType = Decimal), @p2='?' (Size = 4), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 3), @p6='?' (Size = 21), @p7='?' (Size = 13), @p8='?' (Size = 23), @p9='?', @p10='?' (Size = 10), @p11='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Transactions" ("TransactionId", "Amount", "CardLast4", "CompletedAt", "CreatedAt", "Currency", "CustomerEmail", "CustomerId", "Description", "MetadataJson", "PaymentMethodType", "Status")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+2025-12-16 01:36:28.900 +04:00 [INF] Payment created with ID: 648dd9ee7a88409db92aa79c0c44c89c
+2025-12-16 01:36:28.900 +04:00 [INF] Sending webhook payment.created for transaction 648dd9ee7a88409db92aa79c0c44c89c to https://webhook.site/your-unique-url
+2025-12-16 01:36:28.900 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:28.900 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:29.112 +04:00 [INF] Received HTTP response headers after 211.7829ms - 404
+2025-12-16 01:36:29.112 +04:00 [INF] End processing HTTP request after 211.9158ms - 404
+2025-12-16 01:36:29.112 +04:00 [INF] Webhook sent with status "NotFound" for transaction 648dd9ee7a88409db92aa79c0c44c89c
+2025-12-16 01:36:29.112 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p1='?' (Size = 32), @p0='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "Status" = @p0
+WHERE "TransactionId" = @p1
+RETURNING 1;
+2025-12-16 01:36:29.900 +04:00 [INF] Payment succeeded for transaction 648dd9ee7a88409db92aa79c0c44c89c
+2025-12-16 01:36:29.902 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p2='?' (Size = 32), @p0='?' (DbType = DateTime), @p1='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "CompletedAt" = @p0, "Status" = @p1
+WHERE "TransactionId" = @p2
+RETURNING 1;
+2025-12-16 01:36:29.907 +04:00 [INF] Sending webhook payment.succeeded for transaction 648dd9ee7a88409db92aa79c0c44c89c to https://webhook.site/your-unique-url
+2025-12-16 01:36:29.907 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:29.907 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:29.979 +04:00 [INF] Received HTTP response headers after 71.6875ms - 404
+2025-12-16 01:36:29.979 +04:00 [INF] End processing HTTP request after 71.8752ms - 404
+2025-12-16 01:36:29.979 +04:00 [INF] Webhook sent with status "NotFound" for transaction 648dd9ee7a88409db92aa79c0c44c89c
+2025-12-16 01:36:29.979 +04:00 [INF] Payment created successfully: 648dd9ee7a88409db92aa79c0c44c89c
+2025-12-16 01:36:29.979 +04:00 [INF] Executing CreatedAtActionResult, writing value of type 'Application.DTOs.PaymentResponseDto'.
+2025-12-16 01:36:29.980 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 1084.9837ms
+2025-12-16 01:36:29.980 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:29.980 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 201 null application/json; charset=utf-8 1085.3498ms
+2025-12-16 01:36:55.615 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 342
+2025-12-16 01:36:55.615 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:55.615 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:36:55.621 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 32), @p1='?' (DbType = Decimal), @p2='?' (Size = 4), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 3), @p6='?' (Size = 19), @p7='?' (Size = 13), @p8='?' (Size = 26), @p9='?', @p10='?' (Size = 10), @p11='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Transactions" ("TransactionId", "Amount", "CardLast4", "CompletedAt", "CreatedAt", "Currency", "CustomerEmail", "CustomerId", "Description", "MetadataJson", "PaymentMethodType", "Status")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+2025-12-16 01:36:55.621 +04:00 [INF] Payment created with ID: df845d77cd1d4d59affc3cbf5ca066d3
+2025-12-16 01:36:55.621 +04:00 [INF] Sending webhook payment.created for transaction df845d77cd1d4d59affc3cbf5ca066d3 to https://webhook.site/your-unique-url
+2025-12-16 01:36:55.621 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:55.621 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:55.842 +04:00 [INF] Received HTTP response headers after 221.2292ms - 404
+2025-12-16 01:36:55.842 +04:00 [INF] End processing HTTP request after 221.4284ms - 404
+2025-12-16 01:36:55.843 +04:00 [INF] Webhook sent with status "NotFound" for transaction df845d77cd1d4d59affc3cbf5ca066d3
+2025-12-16 01:36:55.843 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p1='?' (Size = 32), @p0='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "Status" = @p0
+WHERE "TransactionId" = @p1
+RETURNING 1;
+2025-12-16 01:36:57.086 +04:00 [INF] Payment succeeded for transaction df845d77cd1d4d59affc3cbf5ca066d3
+2025-12-16 01:36:57.087 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p2='?' (Size = 32), @p0='?' (DbType = DateTime), @p1='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "CompletedAt" = @p0, "Status" = @p1
+WHERE "TransactionId" = @p2
+RETURNING 1;
+2025-12-16 01:36:57.090 +04:00 [INF] Sending webhook payment.succeeded for transaction df845d77cd1d4d59affc3cbf5ca066d3 to https://webhook.site/your-unique-url
+2025-12-16 01:36:57.090 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:57.091 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:36:57.165 +04:00 [INF] Received HTTP response headers after 74.6733ms - 404
+2025-12-16 01:36:57.166 +04:00 [INF] End processing HTTP request after 75.4466ms - 404
+2025-12-16 01:36:57.166 +04:00 [INF] Webhook sent with status "NotFound" for transaction df845d77cd1d4d59affc3cbf5ca066d3
+2025-12-16 01:36:57.166 +04:00 [INF] Payment created successfully: df845d77cd1d4d59affc3cbf5ca066d3
+2025-12-16 01:36:57.166 +04:00 [INF] Executing CreatedAtActionResult, writing value of type 'Application.DTOs.PaymentResponseDto'.
+2025-12-16 01:36:57.167 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 1551.4625ms
+2025-12-16 01:36:57.167 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:36:57.167 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 201 null application/json; charset=utf-8 1551.9746ms
+2025-12-16 01:37:02.481 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 343
+2025-12-16 01:37:02.482 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:37:02.482 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:37:02.488 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 32), @p1='?' (DbType = Decimal), @p2='?' (Size = 4), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 3), @p6='?' (Size = 19), @p7='?' (Size = 14), @p8='?' (Size = 26), @p9='?', @p10='?' (Size = 10), @p11='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Transactions" ("TransactionId", "Amount", "CardLast4", "CompletedAt", "CreatedAt", "Currency", "CustomerEmail", "CustomerId", "Description", "MetadataJson", "PaymentMethodType", "Status")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+2025-12-16 01:37:02.489 +04:00 [INF] Payment created with ID: 7885ba5004c7453f9d56a95542922695
+2025-12-16 01:37:02.489 +04:00 [INF] Sending webhook payment.created for transaction 7885ba5004c7453f9d56a95542922695 to https://webhook.site/your-unique-url
+2025-12-16 01:37:02.489 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:37:02.489 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:37:02.704 +04:00 [INF] Received HTTP response headers after 215.0359ms - 404
+2025-12-16 01:37:02.704 +04:00 [INF] End processing HTTP request after 215.2941ms - 404
+2025-12-16 01:37:02.704 +04:00 [INF] Webhook sent with status "NotFound" for transaction 7885ba5004c7453f9d56a95542922695
+2025-12-16 01:37:02.705 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p1='?' (Size = 32), @p0='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "Status" = @p0
+WHERE "TransactionId" = @p1
+RETURNING 1;
+2025-12-16 01:37:03.696 +04:00 [WRN] Payment failed for transaction 7885ba5004c7453f9d56a95542922695: Amount too high
+2025-12-16 01:37:03.697 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p3='?' (Size = 32), @p0='?' (DbType = DateTime), @p1='?' (Size = 103), @p2='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Transactions" SET "CompletedAt" = @p0, "MetadataJson" = @p1, "Status" = @p2
+WHERE "TransactionId" = @p3
+RETURNING 1;
+2025-12-16 01:37:03.699 +04:00 [INF] Sending webhook payment.failed for transaction 7885ba5004c7453f9d56a95542922695 to https://webhook.site/your-unique-url
+2025-12-16 01:37:03.699 +04:00 [INF] Start processing HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:37:03.700 +04:00 [INF] Sending HTTP request POST https://webhook.site/your-unique-url
+2025-12-16 01:37:03.770 +04:00 [INF] Received HTTP response headers after 69.9912ms - 404
+2025-12-16 01:37:03.770 +04:00 [INF] End processing HTTP request after 70.1862ms - 404
+2025-12-16 01:37:03.770 +04:00 [INF] Webhook sent with status "NotFound" for transaction 7885ba5004c7453f9d56a95542922695
+2025-12-16 01:37:03.770 +04:00 [INF] Payment created successfully: 7885ba5004c7453f9d56a95542922695
+2025-12-16 01:37:03.770 +04:00 [INF] Executing CreatedAtActionResult, writing value of type 'Application.DTOs.PaymentResponseDto'.
+2025-12-16 01:37:03.770 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 1287.6603ms
+2025-12-16 01:37:03.771 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:37:03.771 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 201 null application/json; charset=utf-8 1289.2859ms
+2025-12-16 01:37:09.377 +04:00 [INF] Request starting HTTP/1.1 POST http://localhost:7222/api/payments - application/json 129
+2025-12-16 01:37:09.377 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:37:09.377 +04:00 [INF] Route matched with {action = "CreatePayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreatePayment(Application.DTOs.CreatePaymentDto) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:37:09.379 +04:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-12-16 01:37:09.380 +04:00 [INF] Executed action API.Controllers.PaymentsController.CreatePayment (API) in 2.18ms
+2025-12-16 01:37:09.380 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.CreatePayment (API)'
+2025-12-16 01:37:09.380 +04:00 [INF] Request finished HTTP/1.1 POST http://localhost:7222/api/payments - 400 null application/json; charset=utf-8 2.4968ms
+2025-12-16 01:37:14.717 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/api/payments/1f4ac9a65a854767940bfe90a47ac1f5 - null null
+2025-12-16 01:37:14.717 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.GetPayment (API)'
+2025-12-16 01:37:14.721 +04:00 [INF] Route matched with {action = "GetPayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPayment(System.String) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:37:14.726 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__transactionId_0='?' (Size = 32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."TransactionId" = @__transactionId_0
+LIMIT 1
+2025-12-16 01:37:14.727 +04:00 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.PaymentResponseDto'.
+2025-12-16 01:37:14.727 +04:00 [INF] Executed action API.Controllers.PaymentsController.GetPayment (API) in 6.2147ms
+2025-12-16 01:37:14.727 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.GetPayment (API)'
+2025-12-16 01:37:14.727 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/api/payments/1f4ac9a65a854767940bfe90a47ac1f5 - 200 null application/json; charset=utf-8 9.9491ms
+2025-12-16 01:37:18.661 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/api/payments?status=Succeeded&page=1&pageSize=10 - null null
+2025-12-16 01:37:18.661 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.GetPayments (API)'
+2025-12-16 01:37:18.666 +04:00 [INF] Route matched with {action = "GetPayments", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPayments(System.String, Int32, Int32) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:37:18.689 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__statusEnum_0='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Transactions" AS "t"
+WHERE "t"."Status" = @__statusEnum_0
+2025-12-16 01:37:18.693 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__statusEnum_0='?' (Size = 9), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."Status" = @__statusEnum_0
+ORDER BY "t"."CreatedAt" DESC
+LIMIT @__p_2 OFFSET @__p_1
+2025-12-16 01:37:18.694 +04:00 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TransactionListDto'.
+2025-12-16 01:37:18.696 +04:00 [INF] Executed action API.Controllers.PaymentsController.GetPayments (API) in 29.5027ms
+2025-12-16 01:37:18.696 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.GetPayments (API)'
+2025-12-16 01:37:18.696 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/api/payments?status=Succeeded&page=1&pageSize=10 - 200 null application/json; charset=utf-8 35.1559ms
+2025-12-16 01:37:22.659 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/api/payments?status=Failed - null null
+2025-12-16 01:37:22.659 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.GetPayments (API)'
+2025-12-16 01:37:22.659 +04:00 [INF] Route matched with {action = "GetPayments", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPayments(System.String, Int32, Int32) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:37:22.663 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__statusEnum_0='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Transactions" AS "t"
+WHERE "t"."Status" = @__statusEnum_0
+2025-12-16 01:37:22.663 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__statusEnum_0='?' (Size = 6), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."Status" = @__statusEnum_0
+ORDER BY "t"."CreatedAt" DESC
+LIMIT @__p_2 OFFSET @__p_1
+2025-12-16 01:37:22.664 +04:00 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.TransactionListDto'.
+2025-12-16 01:37:22.664 +04:00 [INF] Executed action API.Controllers.PaymentsController.GetPayments (API) in 5.0627ms
+2025-12-16 01:37:22.664 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.GetPayments (API)'
+2025-12-16 01:37:22.665 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/api/payments?status=Failed - 200 null application/json; charset=utf-8 5.5235ms
+2025-12-16 01:37:27.074 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7222/api/payments/invalid_id_12345 - null null
+2025-12-16 01:37:27.075 +04:00 [INF] Executing endpoint 'API.Controllers.PaymentsController.GetPayment (API)'
+2025-12-16 01:37:27.075 +04:00 [INF] Route matched with {action = "GetPayment", controller = "Payments", page = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPayment(System.String) on controller API.Controllers.PaymentsController (API).
+2025-12-16 01:37:27.077 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__transactionId_0='?' (Size = 16)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."TransactionId" = @__transactionId_0
+LIMIT 1
+2025-12-16 01:37:27.079 +04:00 [INF] Executing NotFoundObjectResult, writing value of type 'Application.DTOs.ErrorResponseDto'.
+2025-12-16 01:37:27.081 +04:00 [INF] Executed action API.Controllers.PaymentsController.GetPayment (API) in 6.1419ms
+2025-12-16 01:37:27.081 +04:00 [INF] Executed endpoint 'API.Controllers.PaymentsController.GetPayment (API)'
+2025-12-16 01:37:27.081 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7222/api/payments/invalid_id_12345 - 404 null application/json; charset=utf-8 6.7991ms
+2025-12-16 01:38:12.979 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7223/ - null null
+2025-12-16 01:38:12.979 +04:00 [INF] Executing endpoint '/Index'
+2025-12-16 01:38:12.979 +04:00 [INF] Route matched with {page = "/Index", action = "", controller = ""}. Executing page /Index
+2025-12-16 01:38:12.979 +04:00 [INF] Executing handler method API.Pages.IndexModel.OnGetAsync - ModelState is "Valid"
+2025-12-16 01:38:12.980 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."CreatedAt" >= @__today_0
+2025-12-16 01:38:12.981 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+2025-12-16 01:38:12.982 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", COALESCE("t"."CustomerEmail", "t"."CustomerId"), "t"."Amount", "t"."Currency", "t"."Status", "t"."CreatedAt"
+FROM "Transactions" AS "t"
+ORDER BY "t"."CreatedAt" DESC
+LIMIT @__p_0
+2025-12-16 01:38:12.982 +04:00 [INF] Executed handler method OnGetAsync, returned result .
+2025-12-16 01:38:12.982 +04:00 [INF] Executing an implicit handler method - ModelState is "Valid"
+2025-12-16 01:38:12.982 +04:00 [INF] Executed an implicit handler method, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-12-16 01:38:12.983 +04:00 [INF] Executed page /Index in 4.3092ms
+2025-12-16 01:38:12.983 +04:00 [INF] Executed endpoint '/Index'
+2025-12-16 01:38:12.983 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7223/ - 200 null text/html; charset=utf-8 4.7896ms
+2025-12-16 01:38:17.131 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7223/Transactions - null null
+2025-12-16 01:38:17.131 +04:00 [INF] Executing endpoint '/Transactions'
+2025-12-16 01:38:17.131 +04:00 [INF] Route matched with {page = "/Transactions", action = "", controller = ""}. Executing page /Transactions
+2025-12-16 01:38:17.132 +04:00 [INF] Executing handler method API.Pages.TransactionsModel.OnGetAsync - ModelState is "Valid"
+2025-12-16 01:38:17.132 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+ORDER BY "t"."CreatedAt" DESC
+LIMIT @__p_0
+2025-12-16 01:38:17.133 +04:00 [INF] Executed handler method OnGetAsync, returned result .
+2025-12-16 01:38:17.133 +04:00 [INF] Executing an implicit handler method - ModelState is "Valid"
+2025-12-16 01:38:17.133 +04:00 [INF] Executed an implicit handler method, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-12-16 01:38:17.134 +04:00 [INF] Executed page /Transactions in 2.8481ms
+2025-12-16 01:38:17.134 +04:00 [INF] Executed endpoint '/Transactions'
+2025-12-16 01:38:17.134 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7223/Transactions - 200 null text/html; charset=utf-8 3.4201ms
+2025-12-16 01:38:22.454 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7223/TransactionDetails?id=1f4ac9a65a854767940bfe90a47ac1f5 - null null
+2025-12-16 01:38:22.454 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7223/TransactionDetails?id=1f4ac9a65a854767940bfe90a47ac1f5 - 404 0 null 0.4085ms
+2025-12-16 01:38:22.457 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:7223/TransactionDetails, Response status code: 404
+2025-12-16 01:38:32.010 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7223/TransactionDetails/1f4ac9a65a854767940bfe90a47ac1f5 - null null
+2025-12-16 01:38:32.010 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7223/TransactionDetails/1f4ac9a65a854767940bfe90a47ac1f5 - 404 0 null 0.2665ms
+2025-12-16 01:38:32.010 +04:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:7223/TransactionDetails/1f4ac9a65a854767940bfe90a47ac1f5, Response status code: 404
+2025-12-16 01:38:42.973 +04:00 [INF] Request starting HTTP/1.1 GET http://localhost:7223/Transactions/1f4ac9a65a854767940bfe90a47ac1f5 - null null
+2025-12-16 01:38:42.973 +04:00 [INF] Executing endpoint '/TransactionDetails'
+2025-12-16 01:38:42.973 +04:00 [INF] Route matched with {page = "/TransactionDetails", action = "", controller = ""}. Executing page /TransactionDetails
+2025-12-16 01:38:42.974 +04:00 [INF] Executing handler method API.Pages.TransactionDetailsModel.OnGetAsync - ModelState is "Valid"
+2025-12-16 01:38:42.975 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__id_0='?' (Size = 32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."TransactionId", "t"."Amount", "t"."CardLast4", "t"."CompletedAt", "t"."CreatedAt", "t"."Currency", "t"."CustomerEmail", "t"."CustomerId", "t"."Description", "t"."MetadataJson", "t"."PaymentMethodType", "t"."Status"
+FROM "Transactions" AS "t"
+WHERE "t"."TransactionId" = @__id_0
+LIMIT 1
+2025-12-16 01:38:42.975 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@__id_0='?' (Size = 32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "w"."DeliveryId", "w"."EventType", "w"."PayloadJson", "w"."ResponseStatus", "w"."SentAt", "w"."TransactionId", "w"."WebhookUrl"
+FROM "WebhookDeliveries" AS "w"
+WHERE "w"."TransactionId" = @__id_0
+ORDER BY "w"."SentAt"
+2025-12-16 01:38:42.975 +04:00 [INF] Executed handler method OnGetAsync, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-12-16 01:38:42.976 +04:00 [INF] Executed page /TransactionDetails in 2.467ms
+2025-12-16 01:38:42.976 +04:00 [INF] Executed endpoint '/TransactionDetails'
+2025-12-16 01:38:42.976 +04:00 [INF] Request finished HTTP/1.1 GET http://localhost:7223/Transactions/1f4ac9a65a854767940bfe90a47ac1f5 - 200 null text/html; charset=utf-8 3.3914ms
