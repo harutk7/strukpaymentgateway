@@ -1,0 +1,423 @@
+@page
+@model StrukPaymentGateway.API.Pages.Admin.TestPayment.IndexModel
+@{
+    ViewData["Title"] = "Test Payment";
+    ViewData["Page"] = "TestPayment";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="bi bi-credit-card-2-front"></i> Test Payment Dashboard</h1>
+</div>
+
+<!-- Test Cards Reference -->
+<div class="alert alert-info mb-4">
+    <h5 class="alert-heading"><i class="bi bi-info-circle"></i> Test Card Numbers</h5>
+    <div class="row">
+        <div class="col-md-3">
+            <strong>Success:</strong><br>
+            <code>4242424242424242</code>
+        </div>
+        <div class="col-md-3">
+            <strong>Declined:</strong><br>
+            <code>4000000000000002</code>
+        </div>
+        <div class="col-md-3">
+            <strong>Insufficient Funds:</strong><br>
+            <code>4000000000000019</code>
+        </div>
+        <div class="col-md-3">
+            <strong>Amount Rules:</strong><br>
+            &lt; $1000: Success<br>
+            ≥ $5000: Fail
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Payment Form -->
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-wallet2"></i> Create Test Payment</h5>
+            </div>
+            <div class="card-body">
+                <form id="paymentForm">
+                    <div class="mb-3">
+                        <label for="customerId" class="form-label">Customer ID</label>
+                        <input type="text" class="form-control" id="customerId" value="cust_test_@DateTime.Now.Ticks" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="customerEmail" class="form-label">Customer Email</label>
+                        <input type="email" class="form-control" id="customerEmail" value="test@example.com">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Amount (USD)</label>
+                        <input type="number" class="form-control" id="amount" value="99.99" step="0.01" min="0.01" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="cardNumber" class="form-label">Card Number</label>
+                        <input type="text" class="form-control" id="cardNumber" value="4242424242424242" maxlength="16" required>
+                        <div class="form-text">Use test cards from above</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="cardExpMonth" class="form-label">Exp Month</label>
+                            <select class="form-select" id="cardExpMonth" required>
+                                @for (int i = 1; i <= 12; i++)
+                                {
+                                    <option value="@i" selected="@(i == 12)">@i.ToString("D2")</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="cardExpYear" class="form-label">Exp Year</label>
+                            <select class="form-select" id="cardExpYear" required>
+                                @for (int y = 2024; y <= 2030; y++)
+                                {
+                                    <option value="@y" selected="@(y == 2025)">@y</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="cardCvv" class="form-label">CVV</label>
+                            <input type="text" class="form-control" id="cardCvv" value="123" maxlength="4" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description (Optional)</label>
+                        <input type="text" class="form-control" id="description" value="Test payment">
+                    </div>
+
+                    <!-- SMS Confirmation Toggle -->
+                    <div class="mb-3 form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="smsConfirmation" checked>
+                        <label class="form-check-label" for="smsConfirmation">
+                            <i class="bi bi-phone"></i> Enable SMS Confirmation (Demo)
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-credit-card"></i> Process Payment
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">
+                            <i class="bi bi-arrow-clockwise"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="col-md-6">
+        <!-- SMS Confirmation Modal (appears before processing) -->
+        <div id="smsConfirmationPanel" class="card border-0 shadow-sm mb-4" style="display: none;">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0"><i class="bi bi-phone-vibrate"></i> SMS Confirmation Required</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <i class="bi bi-envelope-check display-1 text-warning"></i>
+                    <p class="mt-3">We've sent a verification code to:</p>
+                    <h5 id="smsPhoneNumber">+1 (555) XXX-1234</h5>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="smsCode" class="form-label">Enter 6-Digit Code</label>
+                    <input type="text" class="form-control form-control-lg text-center" id="smsCode" maxlength="6" placeholder="000000" style="letter-spacing: 0.5em; font-size: 2rem;">
+                    <div class="form-text text-center">Code expires in <span id="smsTimer">60</span> seconds</div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-warning btn-lg" onclick="verifySmsCode()">
+                        <i class="bi bi-check-circle"></i> Verify & Process Payment
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="resendSmsCode()">
+                        <i class="bi bi-arrow-clockwise"></i> Resend Code
+                    </button>
+                    <button type="button" class="btn btn-outline-danger" onclick="cancelSmsVerification()">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing Indicator -->
+        <div id="processingPanel" class="card border-0 shadow-sm mb-4" style="display: none;">
+            <div class="card-body text-center py-5">
+                <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Processing...</span>
+                </div>
+                <h5>Processing Payment...</h5>
+                <p class="text-muted">Please wait while we process your transaction</p>
+            </div>
+        </div>
+
+        <!-- Result Panel -->
+        <div id="resultPanel" class="card border-0 shadow-sm mb-4" style="display: none;">
+            <div class="card-header" id="resultHeader">
+                <h5 class="mb-0" id="resultTitle"></h5>
+            </div>
+            <div class="card-body">
+                <div id="resultContent"></div>
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="/Admin/Transactions" class="btn btn-outline-primary">
+                        <i class="bi bi-list-ul"></i> View All Transactions
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary" onclick="copyTransactionId()">
+                        <i class="bi bi-clipboard"></i> Copy Transaction ID
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Request/Response -->
+        <div id="apiDetailsPanel" class="card border-0 shadow-sm" style="display: none;">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0"><i class="bi bi-code-slash"></i> API Request/Response</h6>
+            </div>
+            <div class="card-body p-0">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#requestTab">Request</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#responseTab">Response</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane fade show active p-3" id="requestTab">
+                        <pre><code id="requestJson" class="language-json"></code></pre>
+                    </div>
+                    <div class="tab-pane fade p-3" id="responseTab">
+                        <pre><code id="responseJson" class="language-json"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    let smsTimerInterval;
+
+    document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const smsEnabled = document.getElementById('smsConfirmation').checked;
+        
+        if (smsEnabled) {
+            // Show SMS confirmation panel first
+            showSmsConfirmation();
+        } else {
+            // Process payment directly
+            await processPayment();
+        }
+    });
+
+    function showSmsConfirmation() {
+        // Hide form, show SMS panel
+        document.getElementById('smsConfirmationPanel').style.display = 'block';
+        document.getElementById('resultPanel').style.display = 'none';
+        document.getElementById('apiDetailsPanel').style.display = 'none';
+        
+        // Generate mock phone number
+        const last4 = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('smsPhoneNumber').textContent = `+1 (555) XXX-${last4}`;
+        
+        // Start countdown timer
+        let timeLeft = 60;
+        document.getElementById('smsTimer').textContent = timeLeft;
+        
+        smsTimerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('smsTimer').textContent = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(smsTimerInterval);
+                alert('SMS code expired. Please request a new code.');
+            }
+        }, 1000);
+        
+        // Auto-fill with demo code
+        setTimeout(() => {
+            document.getElementById('smsCode').value = '123456';
+        }, 500);
+    }
+
+    function verifySmsCode() {
+        const code = document.getElementById('smsCode').value;
+        
+        if (code.length !== 6) {
+            alert('Please enter a 6-digit code');
+            return;
+        }
+        
+        // In demo, accept any 6-digit code
+        clearInterval(smsTimerInterval);
+        
+        // Hide SMS panel and process payment
+        document.getElementById('smsConfirmationPanel').style.display = 'none';
+        processPayment();
+    }
+
+    function resendSmsCode() {
+        clearInterval(smsTimerInterval);
+        document.getElementById('smsCode').value = '';
+        showSmsConfirmation();
+    }
+
+    function cancelSmsVerification() {
+        clearInterval(smsTimerInterval);
+        document.getElementById('smsConfirmationPanel').style.display = 'none';
+    }
+
+    async function processPayment() {
+        // Hide all panels
+        document.getElementById('smsConfirmationPanel').style.display = 'none';
+        document.getElementById('resultPanel').style.display = 'none';
+        document.getElementById('apiDetailsPanel').style.display = 'none';
+        document.getElementById('processingPanel').style.display = 'block';
+
+        const payload = {
+            customerId: document.getElementById('customerId').value,
+            customerEmail: document.getElementById('customerEmail').value,
+            amount: parseFloat(document.getElementById('amount').value),
+            currency: 'USD',
+            paymentMethodType: 'CreditCard',
+            cardNumber: document.getElementById('cardNumber').value,
+            cardExpMonth: parseInt(document.getElementById('cardExpMonth').value),
+            cardExpYear: parseInt(document.getElementById('cardExpYear').value),
+            cardCvv: document.getElementById('cardCvv').value,
+            description: document.getElementById('description').value
+        };
+
+        try {
+            const response = await fetch('http://localhost:7222/api/payments', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            // Hide processing
+            document.getElementById('processingPanel').style.display = 'none';
+
+            // Show result
+            displayResult(result, response.ok);
+
+            // Show API details
+            document.getElementById('requestJson').textContent = JSON.stringify(payload, null, 2);
+            document.getElementById('responseJson').textContent = JSON.stringify(result, null, 2);
+            document.getElementById('apiDetailsPanel').style.display = 'block';
+
+        } catch (error) {
+            document.getElementById('processingPanel').style.display = 'none';
+            alert('Error: ' + error.message);
+        }
+    }
+
+    let currentTransactionId = null;
+
+    function displayResult(result, success) {
+        const panel = document.getElementById('resultPanel');
+        const header = document.getElementById('resultHeader');
+        const title = document.getElementById('resultTitle');
+        const content = document.getElementById('resultContent');
+
+        panel.style.display = 'block';
+        currentTransactionId = result.transactionId;
+
+        if (success && result.status === 'Succeeded') {
+            header.className = 'card-header bg-success text-white';
+            title.innerHTML = '<i class="bi bi-check-circle"></i> Payment Succeeded';
+            content.innerHTML = `
+                <div class="text-center mb-3">
+                    <i class="bi bi-check-circle-fill text-success display-1"></i>
+                </div>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Transaction ID:</dt>
+                    <dd class="col-sm-8"><code id="transactionIdDisplay">${result.transactionId}</code></dd>
+                    
+                    <dt class="col-sm-4">Status:</dt>
+                    <dd class="col-sm-8"><span class="badge bg-success">${result.status}</span></dd>
+                    
+                    <dt class="col-sm-4">Amount:</dt>
+                    <dd class="col-sm-8"><strong>$${result.amount.toFixed(2)}</strong> ${result.currency}</dd>
+                    
+                    <dt class="col-sm-4">Card:</dt>
+                    <dd class="col-sm-8">••••${result.cardLast4}</dd>
+                    
+                    <dt class="col-sm-4">Completed At:</dt>
+                    <dd class="col-sm-8">${new Date(result.completedAt).toLocaleString()}</dd>
+                </dl>
+            `;
+        } else {
+            header.className = 'card-header bg-danger text-white';
+            title.innerHTML = '<i class="bi bi-x-circle"></i> Payment Failed';
+            
+            let failureReason = 'Unknown error';
+            if (result.metadataJson) {
+                try {
+                    const metadata = JSON.parse(result.metadataJson);
+                    failureReason = metadata.message || failureReason;
+                } catch (e) {}
+            }
+            
+            content.innerHTML = `
+                <div class="text-center mb-3">
+                    <i class="bi bi-x-circle-fill text-danger display-1"></i>
+                </div>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Transaction ID:</dt>
+                    <dd class="col-sm-8"><code id="transactionIdDisplay">${result.transactionId}</code></dd>
+                    
+                    <dt class="col-sm-4">Status:</dt>
+                    <dd class="col-sm-8"><span class="badge bg-danger">${result.status}</span></dd>
+                    
+                    <dt class="col-sm-4">Reason:</dt>
+                    <dd class="col-sm-8"><strong>${failureReason}</strong></dd>
+                    
+                    <dt class="col-sm-4">Amount:</dt>
+                    <dd class="col-sm-8">$${result.amount.toFixed(2)} ${result.currency}</dd>
+                    
+                    <dt class="col-sm-4">Card:</dt>
+                    <dd class="col-sm-8">••••${result.cardLast4}</dd>
+                </dl>
+            `;
+        }
+    }
+
+    function copyTransactionId() {
+        if (currentTransactionId) {
+            navigator.clipboard.writeText(currentTransactionId).then(() => {
+                alert('Transaction ID copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                alert('Failed to copy transaction ID');
+            });
+        }
+    }
+
+    function resetForm() {
+        document.getElementById('paymentForm').reset();
+        document.getElementById('customerId').value = 'cust_test_' + Date.now();
+        document.getElementById('cardNumber').value = '4242424242424242';
+        document.getElementById('resultPanel').style.display = 'none';
+        document.getElementById('apiDetailsPanel').style.display = 'none';
+        document.getElementById('smsConfirmationPanel').style.display = 'none';
+        document.getElementById('processingPanel').style.display = 'none';
+        clearInterval(smsTimerInterval);
+    }
+</script>
+}

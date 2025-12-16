@@ -1,0 +1,147 @@
+@page
+@model StrukPaymentGateway.API.Pages.Admin.Transactions.IndexModel
+@{
+    ViewData["Title"] = "Transactions";
+    ViewData["Page"] = "Transactions";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+    <h1 class="h2">All Transactions</h1>
+</div>
+
+<!-- Filters -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option value="Pending" selected="@(Model.StatusFilter == "Pending")">Pending</option>
+                    <option value="Processing" selected="@(Model.StatusFilter == "Processing")">Processing</option>
+                    <option value="Succeeded" selected="@(Model.StatusFilter == "Succeeded")">Succeeded</option>
+                    <option value="Failed" selected="@(Model.StatusFilter == "Failed")">Failed</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Page Size</label>
+                <select name="pageSize" class="form-select">
+                    <option value="10" selected="@(Model.PageSize == 10)">10</option>
+                    <option value="25" selected="@(Model.PageSize == 25)">25</option>
+                    <option value="50" selected="@(Model.PageSize == 50)">50</option>
+                    <option value="100" selected="@(Model.PageSize == 100)">100</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">
+                    <i class="bi bi-funnel"></i> Filter
+                </button>
+                <a href="/Admin/Transactions" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i> Clear
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Transactions Table -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Showing @Model.Transactions.Data.Count of @Model.Transactions.Total transactions</h5>
+    </div>
+    <div class="card-body p-0">
+        @if (Model.Transactions.Data.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Card</th>
+                            <th>Created</th>
+                            <th>Completed</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var txn in Model.Transactions.Data)
+                        {
+                            <tr>
+                                <td><code>@txn.TransactionId</code></td>
+                                <td>
+                                    @txn.CustomerId
+                                    @if (!string.IsNullOrEmpty(txn.CustomerEmail))
+                                    {
+                                        <br/><small class="text-muted">@txn.CustomerEmail</small>
+                                    }
+                                </td>
+                                <td><strong>$@txn.Amount.ToString("N2")</strong></td>
+                                <td>
+                                    <span class="badge badge-@txn.Status.ToLower()">
+                                        @txn.Status
+                                    </span>
+                                </td>
+                                <td>
+                                    @txn.PaymentMethodType
+                                    @if (!string.IsNullOrEmpty(txn.CardLast4))
+                                    {
+                                        <span>••••@txn.CardLast4</span>
+                                    }
+                                </td>
+                                <td><small>@txn.CreatedAt.ToString("MMM dd, yyyy HH:mm:ss")</small></td>
+                                <td>
+                                    @if (txn.CompletedAt.HasValue)
+                                    {
+                                        <small>@txn.CompletedAt.Value.ToString("MMM dd, yyyy HH:mm:ss")</small>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a href="/Admin/Transactions/@txn.TransactionId" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            @if (Model.Transactions.TotalPages > 1)
+            {
+                <div class="card-footer bg-white">
+                    <nav>
+                        <ul class="pagination justify-content-center mb-0">
+                            <li class="page-item @(!Model.Transactions.HasPreviousPage ? "disabled" : "")">
+                                <a class="page-link" href="?page=@(Model.CurrentPage - 1)&pageSize=@Model.PageSize&status=@Model.StatusFilter">Previous</a>
+                            </li>
+                            @for (int i = 1; i <= Model.Transactions.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                                    <a class="page-link" href="?page=@i&pageSize=@Model.PageSize&status=@Model.StatusFilter">@i</a>
+                                </li>
+                            }
+                            <li class="page-item @(!Model.Transactions.HasNextPage ? "disabled" : "")">
+                                <a class="page-link" href="?page=@(Model.CurrentPage + 1)&pageSize=@Model.PageSize&status=@Model.StatusFilter">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-inbox display-1 text-muted"></i>
+                <p class="mt-3 text-muted">No transactions found</p>
+            </div>
+        }
+    </div>
+</div>

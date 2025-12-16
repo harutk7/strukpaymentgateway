@@ -1,0 +1,103 @@
+@page "{id}"
+@model StrukPaymentGateway.API.Pages.Admin.Transactions.DetailsModel
+@{
+    ViewData["Title"] = "Transaction Details";
+    ViewData["Page"] = "Transactions";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+    <h1 class="h2">Transaction Details</h1>
+    <a href="/Admin/Transactions" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to List
+    </a>
+</div>
+
+@if (Model.Transaction == null)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle"></i> Transaction not found
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Transaction Information</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Transaction ID</dt>
+                        <dd class="col-sm-8"><code>@Model.Transaction.TransactionId</code></dd>
+
+                        <dt class="col-sm-4">Status</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge badge-@Model.Transaction.Status.ToLower() fs-6">
+                                @Model.Transaction.Status
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-4">Amount</dt>
+                        <dd class="col-sm-8"><strong class="fs-4">$@Model.Transaction.Amount.ToString("N2")</strong> @Model.Transaction.Currency</dd>
+
+                        <dt class="col-sm-4">Customer ID</dt>
+                        <dd class="col-sm-8">@Model.Transaction.CustomerId</dd>
+
+                        <dt class="col-sm-4">Customer Email</dt>
+                        <dd class="col-sm-8">@(Model.Transaction.CustomerEmail ?? "-")</dd>
+
+                        <dt class="col-sm-4">Payment Method</dt>
+                        <dd class="col-sm-8">@Model.Transaction.PaymentMethodType</dd>
+
+                        <dt class="col-sm-4">Card</dt>
+                        <dd class="col-sm-8">••••@Model.Transaction.CardLast4</dd>
+
+                        <dt class="col-sm-4">Description</dt>
+                        <dd class="col-sm-8">@(Model.Transaction.Description ?? "-")</dd>
+
+                        <dt class="col-sm-4">Created At</dt>
+                        <dd class="col-sm-8">@Model.Transaction.CreatedAt.ToString("MMMM dd, yyyy HH:mm:ss") UTC</dd>
+
+                        <dt class="col-sm-4">Completed At</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Transaction.CompletedAt.HasValue)
+                            {
+                                @Model.Transaction.CompletedAt.Value.ToString("MMMM dd, yyyy HH:mm:ss") <text>UTC</text>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not completed</span>
+                            }
+                        </dd>
+                    </dl>
+
+                    @if (!string.IsNullOrEmpty(Model.Transaction.MetadataJson))
+                    {
+                        <hr/>
+                        <h6>Metadata</h6>
+                        <pre class="bg-light p-3 rounded"><code>@Model.Transaction.MetadataJson</code></pre>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/Admin/Transactions" class="btn btn-outline-primary">
+                            <i class="bi bi-list-ul"></i> View All Transactions
+                        </a>
+                        <a href="/Admin" class="btn btn-outline-secondary">
+                            <i class="bi bi-speedometer2"></i> Go to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
