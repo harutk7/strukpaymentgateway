@@ -1,0 +1,122 @@
+2025-12-17 10:48:04.269 +04:00 [ERR] Failed executing DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Transactions" (
+    "TransactionId" TEXT NOT NULL CONSTRAINT "PK_Transactions" PRIMARY KEY,
+    "CustomerId" TEXT NOT NULL,
+    "CustomerEmail" TEXT NULL,
+    "Amount" decimal(18,2) NOT NULL,
+    "Currency" TEXT NOT NULL,
+    "Status" TEXT NOT NULL,
+    "PaymentMethodType" TEXT NOT NULL,
+    "CardLast4" TEXT NULL,
+    "Description" TEXT NULL,
+    "MetadataJson" TEXT NULL,
+    "CreatedAt" TEXT NOT NULL,
+    "CompletedAt" TEXT NULL
+);
+2025-12-17 10:51:17.283 +04:00 [ERR] Failed executing DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Transactions" (
+    "TransactionId" TEXT NOT NULL CONSTRAINT "PK_Transactions" PRIMARY KEY,
+    "CustomerId" TEXT NOT NULL,
+    "CustomerEmail" TEXT NULL,
+    "Amount" decimal(18,2) NOT NULL,
+    "Currency" TEXT NOT NULL,
+    "Status" TEXT NOT NULL,
+    "PaymentMethodType" TEXT NOT NULL,
+    "CardLast4" TEXT NULL,
+    "Description" TEXT NULL,
+    "MetadataJson" TEXT NULL,
+    "CreatedAt" TEXT NOT NULL,
+    "CompletedAt" TEXT NULL
+);
+2025-12-17 10:51:41.106 +04:00 [INF] Database migrations applied successfully
+2025-12-17 10:51:41.150 +04:00 [INF] StrukPaymentGateway API starting on port 7222
+2025-12-17 10:51:41.195 +04:00 [ERR] Hosting failed to start
+System.IO.IOException: Failed to bind to address http://127.0.0.1:7222: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Address already in use
+ ---> System.Net.Sockets.SocketException (48): Address already in use
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2025-12-17 10:51:59.882 +04:00 [INF] Database migrations applied successfully
+2025-12-17 10:51:59.923 +04:00 [INF] StrukPaymentGateway API starting on port 7222
+2025-12-17 10:53:07.236 +04:00 [INF] Creating payment for customer cust_test_001, amount: 99.99 USD
+2025-12-17 10:53:07.319 +04:00 [INF] Transaction created with ID: b8b1dcd339e341b38678b744186357d2, status: Pending
+2025-12-17 10:53:07.320 +04:00 [INF] Sending webhook payment.created for transaction b8b1dcd339e341b38678b744186357d2 to https://webhook.site/your-unique-url
+2025-12-17 10:53:07.931 +04:00 [INF] Webhook payment.created sent successfully with status "NotFound" for transaction b8b1dcd339e341b38678b744186357d2
+2025-12-17 10:53:07.973 +04:00 [INF] Transaction b8b1dcd339e341b38678b744186357d2 status updated to Processing
+2025-12-17 10:53:08.483 +04:00 [INF] Payment SUCCEEDED for transaction b8b1dcd339e341b38678b744186357d2
+2025-12-17 10:53:08.485 +04:00 [INF] Sending webhook payment.succeeded for transaction b8b1dcd339e341b38678b744186357d2 to https://webhook.site/your-unique-url
+2025-12-17 10:53:08.609 +04:00 [INF] Webhook payment.succeeded sent successfully with status "NotFound" for transaction b8b1dcd339e341b38678b744186357d2
+2025-12-17 10:53:08.612 +04:00 [INF] Payment created: b8b1dcd339e341b38678b744186357d2, Status: Succeeded
+2025-12-17 10:53:27.362 +04:00 [INF] Creating payment for customer cust_test_002, amount: 50.00 USD
+2025-12-17 10:53:27.395 +04:00 [INF] Transaction created with ID: f4172d578c344cb49fe48b82e0b61368, status: Pending
+2025-12-17 10:53:27.395 +04:00 [INF] Sending webhook payment.created for transaction f4172d578c344cb49fe48b82e0b61368 to https://webhook.site/your-unique-url
+2025-12-17 10:53:27.717 +04:00 [INF] Webhook payment.created sent successfully with status "NotFound" for transaction f4172d578c344cb49fe48b82e0b61368
+2025-12-17 10:53:27.720 +04:00 [INF] Transaction f4172d578c344cb49fe48b82e0b61368 status updated to Processing
+2025-12-17 10:53:28.683 +04:00 [WRN] Payment FAILED for transaction f4172d578c344cb49fe48b82e0b61368: Your card was declined (Code: card_declined)
+2025-12-17 10:53:28.685 +04:00 [INF] Sending webhook payment.failed for transaction f4172d578c344cb49fe48b82e0b61368 to https://webhook.site/your-unique-url
+2025-12-17 10:53:28.769 +04:00 [INF] Webhook payment.failed sent successfully with status "NotFound" for transaction f4172d578c344cb49fe48b82e0b61368
+2025-12-17 10:53:28.771 +04:00 [INF] Payment created: f4172d578c344cb49fe48b82e0b61368, Status: Failed
+2025-12-17 10:54:57.312 +04:00 [INF] Creating payment for customer cust_test_003, amount: 25.00 USD
+2025-12-17 10:54:57.315 +04:00 [INF] Transaction created with ID: 99ed2f61d5fd4c3b8f2c6cea775dfd7c, status: Pending
+2025-12-17 10:54:57.315 +04:00 [INF] Sending webhook payment.created for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c to https://webhook.site/your-unique-url
+2025-12-17 10:54:57.809 +04:00 [INF] Webhook payment.created sent successfully with status "NotFound" for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c
+2025-12-17 10:54:57.810 +04:00 [INF] Transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c status updated to Processing
+2025-12-17 10:54:58.469 +04:00 [INF] Payment SUCCEEDED for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c
+2025-12-17 10:54:58.470 +04:00 [INF] Sending webhook payment.succeeded for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c to https://webhook.site/your-unique-url
+2025-12-17 10:54:58.547 +04:00 [INF] Webhook payment.succeeded sent successfully with status "NotFound" for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c
+2025-12-17 10:54:58.548 +04:00 [INF] Payment created: 99ed2f61d5fd4c3b8f2c6cea775dfd7c, Status: Succeeded
+2025-12-17 10:55:16.928 +04:00 [INF] Creating payment for customer cust_test_004, amount: 5500.00 USD
+2025-12-17 10:55:16.931 +04:00 [INF] Transaction created with ID: 2302cc76abeb46e7a43c0a2292dfe0de, status: Pending
+2025-12-17 10:55:16.931 +04:00 [INF] Sending webhook payment.created for transaction 2302cc76abeb46e7a43c0a2292dfe0de to https://webhook.site/your-unique-url
+2025-12-17 10:55:17.202 +04:00 [INF] Webhook payment.created sent successfully with status "NotFound" for transaction 2302cc76abeb46e7a43c0a2292dfe0de
+2025-12-17 10:55:17.204 +04:00 [INF] Transaction 2302cc76abeb46e7a43c0a2292dfe0de status updated to Processing
+2025-12-17 10:55:18.160 +04:00 [INF] Payment SUCCEEDED for transaction 2302cc76abeb46e7a43c0a2292dfe0de
+2025-12-17 10:55:18.160 +04:00 [INF] Sending webhook payment.succeeded for transaction 2302cc76abeb46e7a43c0a2292dfe0de to https://webhook.site/your-unique-url
+2025-12-17 10:55:18.232 +04:00 [INF] Webhook payment.succeeded sent successfully with status "NotFound" for transaction 2302cc76abeb46e7a43c0a2292dfe0de
+2025-12-17 10:55:18.232 +04:00 [INF] Payment created: 2302cc76abeb46e7a43c0a2292dfe0de, Status: Succeeded
+2025-12-17 10:55:25.204 +04:00 [INF] Creating payment for customer cust_test_005, amount: 6000.00 USD
+2025-12-17 10:55:25.206 +04:00 [INF] Transaction created with ID: 05196be11d994a399b1ede5309d7e3ee, status: Pending
+2025-12-17 10:55:25.206 +04:00 [INF] Sending webhook payment.created for transaction 05196be11d994a399b1ede5309d7e3ee to https://webhook.site/your-unique-url
+2025-12-17 10:55:25.492 +04:00 [INF] Webhook payment.created sent successfully with status "NotFound" for transaction 05196be11d994a399b1ede5309d7e3ee
+2025-12-17 10:55:25.493 +04:00 [INF] Transaction 05196be11d994a399b1ede5309d7e3ee status updated to Processing
+2025-12-17 10:55:26.291 +04:00 [WRN] Payment FAILED for transaction 05196be11d994a399b1ede5309d7e3ee: Amount exceeds maximum transaction limit (Code: amount_too_high)
+2025-12-17 10:55:26.291 +04:00 [INF] Sending webhook payment.failed for transaction 05196be11d994a399b1ede5309d7e3ee to https://webhook.site/your-unique-url
+2025-12-17 10:55:26.362 +04:00 [INF] Webhook payment.failed sent successfully with status "NotFound" for transaction 05196be11d994a399b1ede5309d7e3ee
+2025-12-17 10:55:26.363 +04:00 [INF] Payment created: 05196be11d994a399b1ede5309d7e3ee, Status: Failed
+2025-12-17 10:55:54.338 +04:00 [INF] Retrieved 5 transactions (Total: 5, Page: 1/1)
+2025-12-17 10:56:10.701 +04:00 [INF] Retrieved 3 transactions (Total: 3, Page: 1/1)
+2025-12-17 10:57:47.784 +04:00 [INF] Retrieved 5 transactions (Total: 5, Page: 1/1)
+2025-12-17 10:57:47.786 +04:00 [INF] Retrieved 5 transactions (Total: 5, Page: 1/1)
+2025-12-17 10:59:39.469 +04:00 [INF] Database migrations applied successfully
+2025-12-17 10:59:39.517 +04:00 [INF] StrukPaymentGateway API starting on port 7222
+2025-12-17 10:59:50.300 +04:00 [INF] Retrieved 5 transactions (Total: 5, Page: 1/1)
+2025-12-17 10:59:50.305 +04:00 [INF] Retrieved 5 transactions (Total: 5, Page: 1/1)
+2025-12-17 10:59:58.260 +04:00 [INF] Creating payment for customer cust_test_639015659953363090, amount: 99.99 USD
+2025-12-17 10:59:58.328 +04:00 [INF] Transaction created with ID: 46f62dd2bf2f4f27a9c3af6ee6b8965d, status: Pending
+2025-12-17 10:59:58.329 +04:00 [INF] Sending webhook payment.created for transaction 46f62dd2bf2f4f27a9c3af6ee6b8965d to https://webhook.site/your-unique-url
+2025-12-17 10:59:59.085 +04:00 [INF] Webhook payment.created sent successfully with status "NotFound" for transaction 46f62dd2bf2f4f27a9c3af6ee6b8965d
+2025-12-17 10:59:59.110 +04:00 [INF] Transaction 46f62dd2bf2f4f27a9c3af6ee6b8965d status updated to Processing
+2025-12-17 10:59:59.928 +04:00 [INF] Payment SUCCEEDED for transaction 46f62dd2bf2f4f27a9c3af6ee6b8965d
+2025-12-17 10:59:59.931 +04:00 [INF] Sending webhook payment.succeeded for transaction 46f62dd2bf2f4f27a9c3af6ee6b8965d to https://webhook.site/your-unique-url
+2025-12-17 11:00:00.035 +04:00 [INF] Webhook payment.succeeded sent successfully with status "NotFound" for transaction 46f62dd2bf2f4f27a9c3af6ee6b8965d
+2025-12-17 11:00:00.037 +04:00 [INF] Payment created: 46f62dd2bf2f4f27a9c3af6ee6b8965d, Status: Succeeded
+2025-12-17 11:00:02.081 +04:00 [INF] Retrieved 6 transactions (Total: 6, Page: 1/1)

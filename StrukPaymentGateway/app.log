@@ -1,0 +1,53 @@
+Using launch settings from src/StrukPaymentGateway/StrukPaymentGateway.API/Properties/launchSettings.json...
+Building...
+[10:51:59 INF] Database migrations applied successfully
+[10:51:59 INF] StrukPaymentGateway API starting on port 7222
+[10:53:07 INF] Creating payment for customer cust_test_001, amount: 99.99 USD
+[10:53:07 INF] Transaction created with ID: b8b1dcd339e341b38678b744186357d2, status: Pending
+[10:53:07 INF] Sending webhook payment.created for transaction b8b1dcd339e341b38678b744186357d2 to https://webhook.site/your-unique-url
+[10:53:07 INF] Webhook payment.created sent successfully with status NotFound for transaction b8b1dcd339e341b38678b744186357d2
+[10:53:07 INF] Transaction b8b1dcd339e341b38678b744186357d2 status updated to Processing
+[10:53:08 INF] Payment SUCCEEDED for transaction b8b1dcd339e341b38678b744186357d2
+[10:53:08 INF] Sending webhook payment.succeeded for transaction b8b1dcd339e341b38678b744186357d2 to https://webhook.site/your-unique-url
+[10:53:08 INF] Webhook payment.succeeded sent successfully with status NotFound for transaction b8b1dcd339e341b38678b744186357d2
+[10:53:08 INF] Payment created: b8b1dcd339e341b38678b744186357d2, Status: Succeeded
+[10:53:27 INF] Creating payment for customer cust_test_002, amount: 50.00 USD
+[10:53:27 INF] Transaction created with ID: f4172d578c344cb49fe48b82e0b61368, status: Pending
+[10:53:27 INF] Sending webhook payment.created for transaction f4172d578c344cb49fe48b82e0b61368 to https://webhook.site/your-unique-url
+[10:53:27 INF] Webhook payment.created sent successfully with status NotFound for transaction f4172d578c344cb49fe48b82e0b61368
+[10:53:27 INF] Transaction f4172d578c344cb49fe48b82e0b61368 status updated to Processing
+[10:53:28 WRN] Payment FAILED for transaction f4172d578c344cb49fe48b82e0b61368: Your card was declined (Code: card_declined)
+[10:53:28 INF] Sending webhook payment.failed for transaction f4172d578c344cb49fe48b82e0b61368 to https://webhook.site/your-unique-url
+[10:53:28 INF] Webhook payment.failed sent successfully with status NotFound for transaction f4172d578c344cb49fe48b82e0b61368
+[10:53:28 INF] Payment created: f4172d578c344cb49fe48b82e0b61368, Status: Failed
+[10:54:57 INF] Creating payment for customer cust_test_003, amount: 25.00 USD
+[10:54:57 INF] Transaction created with ID: 99ed2f61d5fd4c3b8f2c6cea775dfd7c, status: Pending
+[10:54:57 INF] Sending webhook payment.created for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c to https://webhook.site/your-unique-url
+[10:54:57 INF] Webhook payment.created sent successfully with status NotFound for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c
+[10:54:57 INF] Transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c status updated to Processing
+[10:54:58 INF] Payment SUCCEEDED for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c
+[10:54:58 INF] Sending webhook payment.succeeded for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c to https://webhook.site/your-unique-url
+[10:54:58 INF] Webhook payment.succeeded sent successfully with status NotFound for transaction 99ed2f61d5fd4c3b8f2c6cea775dfd7c
+[10:54:58 INF] Payment created: 99ed2f61d5fd4c3b8f2c6cea775dfd7c, Status: Succeeded
+[10:55:16 INF] Creating payment for customer cust_test_004, amount: 5500.00 USD
+[10:55:16 INF] Transaction created with ID: 2302cc76abeb46e7a43c0a2292dfe0de, status: Pending
+[10:55:16 INF] Sending webhook payment.created for transaction 2302cc76abeb46e7a43c0a2292dfe0de to https://webhook.site/your-unique-url
+[10:55:17 INF] Webhook payment.created sent successfully with status NotFound for transaction 2302cc76abeb46e7a43c0a2292dfe0de
+[10:55:17 INF] Transaction 2302cc76abeb46e7a43c0a2292dfe0de status updated to Processing
+[10:55:18 INF] Payment SUCCEEDED for transaction 2302cc76abeb46e7a43c0a2292dfe0de
+[10:55:18 INF] Sending webhook payment.succeeded for transaction 2302cc76abeb46e7a43c0a2292dfe0de to https://webhook.site/your-unique-url
+[10:55:18 INF] Webhook payment.succeeded sent successfully with status NotFound for transaction 2302cc76abeb46e7a43c0a2292dfe0de
+[10:55:18 INF] Payment created: 2302cc76abeb46e7a43c0a2292dfe0de, Status: Succeeded
+[10:55:25 INF] Creating payment for customer cust_test_005, amount: 6000.00 USD
+[10:55:25 INF] Transaction created with ID: 05196be11d994a399b1ede5309d7e3ee, status: Pending
+[10:55:25 INF] Sending webhook payment.created for transaction 05196be11d994a399b1ede5309d7e3ee to https://webhook.site/your-unique-url
+[10:55:25 INF] Webhook payment.created sent successfully with status NotFound for transaction 05196be11d994a399b1ede5309d7e3ee
+[10:55:25 INF] Transaction 05196be11d994a399b1ede5309d7e3ee status updated to Processing
+[10:55:26 WRN] Payment FAILED for transaction 05196be11d994a399b1ede5309d7e3ee: Amount exceeds maximum transaction limit (Code: amount_too_high)
+[10:55:26 INF] Sending webhook payment.failed for transaction 05196be11d994a399b1ede5309d7e3ee to https://webhook.site/your-unique-url
+[10:55:26 INF] Webhook payment.failed sent successfully with status NotFound for transaction 05196be11d994a399b1ede5309d7e3ee
+[10:55:26 INF] Payment created: 05196be11d994a399b1ede5309d7e3ee, Status: Failed
+[10:55:54 INF] Retrieved 5 transactions (Total: 5, Page: 1/1)
+[10:56:10 INF] Retrieved 3 transactions (Total: 3, Page: 1/1)
+[10:57:47 INF] Retrieved 5 transactions (Total: 5, Page: 1/1)
+[10:57:47 INF] Retrieved 5 transactions (Total: 5, Page: 1/1)
