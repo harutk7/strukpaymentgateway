@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: strukpaymentgateway
+  namespace: strukpaymentgateway
+  labels:
+    app.kubernetes.io/name: strukpaymentgateway
+    app.kubernetes.io/component: api
+    app.kubernetes.io/part-of: strukpaymentgateway
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: strukpaymentgateway
+  ports:
+    - name: api
+      port: 7222
+      targetPort: 7222
+      nodePort: 30325
+      protocol: TCP
+    - name: admin
+      port: 7223
+      targetPort: 7223
+      nodePort: 30326
+      protocol: TCP

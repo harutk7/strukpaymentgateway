@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: strukpaymentgateway
+  labels:
+    name: strukpaymentgateway
+    app.kubernetes.io/part-of: strukpaymentgateway

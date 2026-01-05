@@ -80,7 +80,8 @@ builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IWebhookService, WebhookService>();
 
 // Configure Kestrel to use ports 7222 (API) and 7223 (Admin)
-builder.WebHost.UseUrls("http://localhost:7222", "http://localhost:7223");
+// Use 0.0.0.0 to allow external connections (needed for Kubernetes)
+builder.WebHost.UseUrls("http://0.0.0.0:7222", "http://0.0.0.0:7223");
 
 var app = builder.Build();
 
@@ -105,6 +106,9 @@ app.UseSwaggerUI(options =>
 });
 
 app.UseCors("AllowAll");
+
+// Enable static files (for config.js)
+app.UseStaticFiles();
 
 app.UseRouting();
 app.UseAuthorization();

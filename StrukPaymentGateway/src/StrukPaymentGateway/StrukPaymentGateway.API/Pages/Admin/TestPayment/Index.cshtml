@@ -300,7 +300,12 @@
         };
 
         try {
-            const response = await fetch('http://localhost:7222/api/payments', {
+            // Get API base URL from config
+            const apiUrl = `${window.API_CONFIG.baseUrl}/api/payments`;
+            
+            console.log('Using API URL:', apiUrl);
+            
+            const response = await fetch(apiUrl, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
