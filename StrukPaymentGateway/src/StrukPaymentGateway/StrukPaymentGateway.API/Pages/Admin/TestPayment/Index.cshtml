@@ -5,105 +5,269 @@
     ViewData["Page"] = "TestPayment";
 }
 
-<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
-    <h1 class="h2"><i class="bi bi-credit-card-2-front"></i> Test Payment Dashboard</h1>
+<!-- Page Header -->
+<div class="page-header">
+    <h1><i class="bi bi-credit-card-2-front"></i> Test Payment</h1>
+    <a href="/Admin/Transactions" class="btn btn-outline-primary">
+        <i class="bi bi-list-ul"></i> View Transactions
+    </a>
 </div>
 
 <!-- Test Cards Reference -->
-<div class="alert alert-info mb-4">
-    <h5 class="alert-heading"><i class="bi bi-info-circle"></i> Test Card Numbers</h5>
+<div class="test-cards-box animate-fade-in-up">
+    <h5><i class="bi bi-info-circle-fill"></i> Test Card Numbers</h5>
     <div class="row">
-        <div class="col-md-3">
-            <strong>Success:</strong><br>
-            <code>4242424242424242</code>
+        <div class="col-md-3 col-6">
+            <div class="test-card-item">
+                <div class="test-card-label">
+                    <i class="bi bi-check-circle-fill text-success"></i> Success
+                </div>
+                <code id="cardSuccess" onclick="useTestCard('4242424242424242')" style="cursor: pointer;" role="button" tabindex="0">4242 4242 4242 4242</code>
+            </div>
         </div>
-        <div class="col-md-3">
-            <strong>Declined:</strong><br>
-            <code>4000000000000002</code>
+        <div class="col-md-3 col-6">
+            <div class="test-card-item">
+                <div class="test-card-label">
+                    <i class="bi bi-x-circle-fill text-danger"></i> Declined
+                </div>
+                <code onclick="useTestCard('4000000000000002')" style="cursor: pointer;" role="button" tabindex="0">4000 0000 0000 0002</code>
+            </div>
         </div>
-        <div class="col-md-3">
-            <strong>Insufficient Funds:</strong><br>
-            <code>4000000000000019</code>
+        <div class="col-md-3 col-6">
+            <div class="test-card-item">
+                <div class="test-card-label">
+                    <i class="bi bi-exclamation-circle-fill text-warning"></i> Insufficient Funds
+                </div>
+                <code onclick="useTestCard('4000000000000019')" style="cursor: pointer;" role="button" tabindex="0">4000 0000 0000 0019</code>
+            </div>
         </div>
-        <div class="col-md-3">
-            <strong>Amount Rules:</strong><br>
-            &lt; $1000: Success<br>
-            ≥ $5000: Fail
+        <div class="col-md-3 col-6">
+            <div class="test-card-item">
+                <div class="test-card-label">
+                    <i class="bi bi-currency-dollar text-info"></i> Amount Rules
+                </div>
+                <small class="text-muted">
+                    &lt; $1,000: Success<br>
+                    &ge; $5,000: Fail
+                </small>
+            </div>
         </div>
     </div>
 </div>
 
 <div class="row">
-    <!-- Payment Form -->
-    <div class="col-md-6">
-        <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0"><i class="bi bi-wallet2"></i> Create Test Payment</h5>
+    <!-- Payment Form Column -->
+    <div class="col-lg-6 mb-4">
+        <div class="card animate-fade-in-up animate-delay-1">
+            <div class="card-header card-header-primary">
+                <h5 class="mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-wallet2"></i> Create Test Payment
+                </h5>
             </div>
             <div class="card-body">
-                <form id="paymentForm">
-                    <div class="mb-3">
-                        <label for="customerId" class="form-label">Customer ID</label>
-                        <input type="text" class="form-control" id="customerId" value="cust_test_@DateTime.Now.Ticks" required>
+                <!-- Credit Card Preview -->
+                <div class="credit-card-preview" id="cardPreview" aria-hidden="true">
+                    <div class="card-brand-logo" id="cardBrandLogo">
+                        <i class="bi bi-credit-card"></i>
                     </div>
-                    
-                    <div class="mb-3">
-                        <label for="customerEmail" class="form-label">Customer Email</label>
-                        <input type="email" class="form-control" id="customerEmail" value="test@example.com">
+                    <div class="card-chip"></div>
+                    <div class="card-number-display" id="cardNumberDisplay">
+                        **** **** **** ****
                     </div>
-                    
-                    <div class="mb-3">
-                        <label for="amount" class="form-label">Amount (USD)</label>
-                        <input type="number" class="form-control" id="amount" value="99.99" step="0.01" min="0.01" required>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="cardNumber" class="form-label">Card Number</label>
-                        <input type="text" class="form-control" id="cardNumber" value="4242424242424242" maxlength="16" required>
-                        <div class="form-text">Use test cards from above</div>
-                    </div>
-                    
-                    <div class="row">
-                        <div class="col-md-4 mb-3">
-                            <label for="cardExpMonth" class="form-label">Exp Month</label>
-                            <select class="form-select" id="cardExpMonth" required>
-                                @for (int i = 1; i <= 12; i++)
-                                {
-                                    <option value="@i" selected="@(i == 12)">@i.ToString("D2")</option>
-                                }
-                            </select>
+                    <div class="card-details-row">
+                        <div>
+                            <div class="card-holder">Card Holder</div>
+                            <div class="card-holder-name" id="cardHolderDisplay">TEST USER</div>
                         </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="cardExpYear" class="form-label">Exp Year</label>
-                            <select class="form-select" id="cardExpYear" required>
-                                @for (int y = 2024; y <= 2030; y++)
-                                {
-                                    <option value="@y" selected="@(y == 2025)">@y</option>
-                                }
-                            </select>
-                        </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="cardCvv" class="form-label">CVV</label>
-                            <input type="text" class="form-control" id="cardCvv" value="123" maxlength="4" required>
+                        <div class="card-expiry">
+                            <div class="card-expiry-label">Expires</div>
+                            <div class="card-expiry-value" id="cardExpiryDisplay">12/25</div>
                         </div>
                     </div>
-                    
-                    <div class="mb-3">
+                </div>
+
+                <form id="paymentForm" novalidate>
+                    <!-- Customer Information -->
+                    <div class="mb-4">
+                        <h6 class="text-muted mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-person"></i> Customer Information
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="customerId" class="form-label">
+                                    Customer ID <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="customerId" 
+                                       value="cust_test_@DateTime.Now.Ticks" 
+                                       required
+                                       aria-describedby="customerIdHelp">
+                                <div class="invalid-feedback">
+                                    <i class="bi bi-exclamation-circle"></i> Customer ID is required
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="customerEmail" class="form-label">Customer Email</label>
+                                <input type="email" 
+                                       class="form-control" 
+                                       id="customerEmail" 
+                                       value="test@example.com"
+                                       placeholder="email@example.com">
+                                <div class="invalid-feedback">
+                                    <i class="bi bi-exclamation-circle"></i> Please enter a valid email
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Amount -->
+                    <div class="mb-4">
+                        <h6 class="text-muted mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-currency-dollar"></i> Payment Amount
+                        </h6>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input type="number" 
+                                   class="form-control form-control-lg" 
+                                   id="amount" 
+                                   value="99.99" 
+                                   step="0.01" 
+                                   min="0.01" 
+                                   required
+                                   aria-label="Amount in USD"
+                                   style="font-size: 1.5rem; font-weight: 600;">
+                            <span class="input-group-text">USD</span>
+                        </div>
+                        <div class="invalid-feedback">
+                            <i class="bi bi-exclamation-circle"></i> Please enter a valid amount
+                        </div>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle"></i> Amounts &ge; $5,000 will always fail for testing
+                        </div>
+                    </div>
+
+                    <!-- Card Details -->
+                    <div class="mb-4">
+                        <h6 class="text-muted mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-credit-card"></i> Card Details
+                        </h6>
+                        
+                        <!-- Card Number -->
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label">
+                                Card Number <span class="text-danger">*</span>
+                            </label>
+                            <div class="card-input-wrapper">
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="cardNumber" 
+                                       placeholder="4242 4242 4242 4242"
+                                       maxlength="19"
+                                       required
+                                       autocomplete="cc-number"
+                                       aria-describedby="cardNumberHelp">
+                                <div class="card-brand-indicator">
+                                    <span id="cardTypeVisa" class="text-primary" style="font-size: 1.5rem; display: none;">
+                                        <i class="bi bi-credit-card-2-front-fill"></i>
+                                    </span>
+                                    <span id="cardTypeMastercard" class="text-danger" style="font-size: 1.5rem; display: none;">
+                                        <i class="bi bi-credit-card-fill"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback">
+                                <i class="bi bi-exclamation-circle"></i> Please enter a valid 16-digit card number
+                            </div>
+                            <div class="form-text" id="cardNumberHelp">
+                                Click any test card number above to auto-fill
+                            </div>
+                        </div>
+
+                        <!-- Expiry and CVV -->
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <label for="cardExpMonth" class="form-label">
+                                    Month <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="cardExpMonth" required autocomplete="cc-exp-month">
+                                    @for (int i = 1; i <= 12; i++)
+                                    {
+                                        <option value="@i" selected="@(i == 12)">@i.ToString("D2")</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label for="cardExpYear" class="form-label">
+                                    Year <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="cardExpYear" required autocomplete="cc-exp-year">
+                                    @for (int y = 2024; y <= 2035; y++)
+                                    {
+                                        <option value="@y" selected="@(y == 2025)">@y</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label for="cardCvv" class="form-label">
+                                    CVV <span class="text-danger">*</span>
+                                    <span class="tooltip-icon" 
+                                          data-bs-toggle="tooltip" 
+                                          data-bs-placement="top" 
+                                          title="3 or 4 digit security code on the back of your card"
+                                          role="img"
+                                          aria-label="CVV help">?</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="cardCvv" 
+                                       value="123" 
+                                       maxlength="4" 
+                                       placeholder="123"
+                                       required
+                                       autocomplete="cc-csc"
+                                       inputmode="numeric"
+                                       pattern="[0-9]{3,4}">
+                                <div class="invalid-feedback">
+                                    <i class="bi bi-exclamation-circle"></i> 3-4 digits required
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
                         <label for="description" class="form-label">Description (Optional)</label>
-                        <input type="text" class="form-control" id="description" value="Test payment">
+                        <input type="text" 
+                               class="form-control" 
+                               id="description" 
+                               value="Test payment"
+                               placeholder="e.g., Order #12345">
                     </div>
 
                     <!-- SMS Confirmation Toggle -->
-                    <div class="mb-3 form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="smsConfirmation" checked>
-                        <label class="form-check-label" for="smsConfirmation">
-                            <i class="bi bi-phone"></i> Enable SMS Confirmation (Demo)
-                        </label>
+                    <div class="mb-4 p-3 rounded" style="background: var(--neutral-50);">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" 
+                                   type="checkbox" 
+                                   id="smsConfirmation" 
+                                   checked
+                                   role="switch"
+                                   aria-describedby="smsHelp">
+                            <label class="form-check-label fw-medium" for="smsConfirmation">
+                                <i class="bi bi-phone"></i> Enable SMS Verification (Demo)
+                            </label>
+                        </div>
+                        <small class="text-muted d-block mt-2" id="smsHelp">
+                            Simulates 2FA verification before processing payment
+                        </small>
                     </div>
-                    
+
+                    <!-- Submit Buttons -->
                     <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            <i class="bi bi-credit-card"></i> Process Payment
+                        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                            <i class="bi bi-lock-fill"></i>
+                            <span class="btn-text">Process Secure Payment</span>
                         </button>
                         <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">
                             <i class="bi bi-arrow-clockwise"></i> Reset Form
@@ -114,24 +278,34 @@
         </div>
     </div>
 
-    <!-- Results Panel -->
-    <div class="col-md-6">
-        <!-- SMS Confirmation Modal (appears before processing) -->
-        <div id="smsConfirmationPanel" class="card border-0 shadow-sm mb-4" style="display: none;">
-            <div class="card-header bg-warning">
-                <h5 class="mb-0"><i class="bi bi-phone-vibrate"></i> SMS Confirmation Required</h5>
-            </div>
-            <div class="card-body">
-                <div class="text-center mb-3">
-                    <i class="bi bi-envelope-check display-1 text-warning"></i>
-                    <p class="mt-3">We've sent a verification code to:</p>
-                    <h5 id="smsPhoneNumber">+1 (555) XXX-1234</h5>
+    <!-- Results Column -->
+    <div class="col-lg-6">
+        <!-- SMS Confirmation Panel -->
+        <div id="smsConfirmationPanel" class="card animate-fade-in-up" style="display: none;">
+            <div class="card-body sms-verification">
+                <div class="sms-icon">
+                    <i class="bi bi-phone-vibrate"></i>
+                </div>
+                <h4 class="mb-2">SMS Verification Required</h4>
+                <p class="text-muted mb-4">We've sent a verification code to:</p>
+                <h5 id="smsPhoneNumber" class="mb-4">+1 (555) XXX-1234</h5>
+                
+                <div class="mb-4">
+                    <label for="smsCode" class="form-label visually-hidden">Verification Code</label>
+                    <input type="text" 
+                           class="form-control sms-code-input" 
+                           id="smsCode" 
+                           maxlength="6" 
+                           placeholder="000000"
+                           aria-label="Enter 6-digit verification code"
+                           inputmode="numeric"
+                           pattern="[0-9]{6}"
+                           autocomplete="one-time-code">
                 </div>
                 
-                <div class="mb-3">
-                    <label for="smsCode" class="form-label">Enter 6-Digit Code</label>
-                    <input type="text" class="form-control form-control-lg text-center" id="smsCode" maxlength="6" placeholder="000000" style="letter-spacing: 0.5em; font-size: 2rem;">
-                    <div class="form-text text-center">Code expires in <span id="smsTimer">60</span> seconds</div>
+                <div class="sms-timer mb-4">
+                    <i class="bi bi-clock"></i>
+                    Code expires in <strong id="smsTimer">60</strong> seconds
                 </div>
                 
                 <div class="d-grid gap-2">
@@ -148,19 +322,8 @@
             </div>
         </div>
 
-        <!-- Processing Indicator -->
-        <div id="processingPanel" class="card border-0 shadow-sm mb-4" style="display: none;">
-            <div class="card-body text-center py-5">
-                <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
-                    <span class="visually-hidden">Processing...</span>
-                </div>
-                <h5>Processing Payment...</h5>
-                <p class="text-muted">Please wait while we process your transaction</p>
-            </div>
-        </div>
-
         <!-- Result Panel -->
-        <div id="resultPanel" class="card border-0 shadow-sm mb-4" style="display: none;">
+        <div id="resultPanel" class="card result-card animate-fade-in-up" style="display: none;">
             <div class="card-header" id="resultHeader">
                 <h5 class="mb-0" id="resultTitle"></h5>
             </div>
@@ -174,30 +337,51 @@
                     <button type="button" class="btn btn-outline-secondary" onclick="copyTransactionId()">
                         <i class="bi bi-clipboard"></i> Copy Transaction ID
                     </button>
+                    <button type="button" class="btn btn-primary" onclick="resetForm()">
+                        <i class="bi bi-plus-circle"></i> New Payment
+                    </button>
                 </div>
             </div>
         </div>
 
         <!-- API Request/Response -->
-        <div id="apiDetailsPanel" class="card border-0 shadow-sm" style="display: none;">
-            <div class="card-header bg-dark text-white">
-                <h6 class="mb-0"><i class="bi bi-code-slash"></i> API Request/Response</h6>
+        <div id="apiDetailsPanel" class="card api-details-card animate-fade-in-up animate-delay-2" style="display: none;">
+            <div class="card-header" style="background: var(--neutral-800); color: white;">
+                <h6 class="mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-code-slash"></i> API Request/Response
+                </h6>
             </div>
             <div class="card-body p-0">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li class="nav-item">
-                        <a class="nav-link active" data-bs-toggle="tab" href="#requestTab">Request</a>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" 
+                                data-bs-toggle="tab" 
+                                data-bs-target="#requestTab"
+                                type="button"
+                                role="tab"
+                                aria-controls="requestTab"
+                                aria-selected="true">
+                            Request
+                        </button>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="tab" href="#responseTab">Response</a>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" 
+                                data-bs-toggle="tab" 
+                                data-bs-target="#responseTab"
+                                type="button"
+                                role="tab"
+                                aria-controls="responseTab"
+                                aria-selected="false">
+                            Response
+                        </button>
                     </li>
                 </ul>
                 <div class="tab-content">
-                    <div class="tab-pane fade show active p-3" id="requestTab">
-                        <pre><code id="requestJson" class="language-json"></code></pre>
+                    <div class="tab-pane fade show active" id="requestTab" role="tabpanel">
+                        <pre><code id="requestJson"></code></pre>
                     </div>
-                    <div class="tab-pane fade p-3" id="responseTab">
-                        <pre><code id="responseJson" class="language-json"></code></pre>
+                    <div class="tab-pane fade" id="responseTab" role="tabpanel">
+                        <pre><code id="responseJson"></code></pre>
                     </div>
                 </div>
             </div>
@@ -205,26 +389,200 @@
     </div>
 </div>
 
+<!-- Processing Overlay -->
+<div id="processingOverlay" class="processing-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="processingTitle">
+    <div class="processing-spinner">
+        <i class="bi bi-credit-card processing-icon"></i>
+    </div>
+    <div class="processing-text" id="processingTitle">Processing Payment</div>
+    <div class="processing-subtext">Please wait while we securely process your transaction</div>
+    <div class="processing-steps">
+        <div class="processing-step" id="step1">
+            <div class="step-icon"><i class="bi bi-shield-check"></i></div>
+            <div class="step-label">Validating</div>
+        </div>
+        <div class="processing-step" id="step2">
+            <div class="step-icon"><i class="bi bi-bank"></i></div>
+            <div class="step-label">Authorizing</div>
+        </div>
+        <div class="processing-step" id="step3">
+            <div class="step-icon"><i class="bi bi-check-lg"></i></div>
+            <div class="step-label">Completing</div>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
 <script>
+    // Initialize tooltips
+    document.addEventListener('DOMContentLoaded', function() {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function(el) {
+            return new bootstrap.Tooltip(el);
+        });
+        
+        // Initialize Cleave.js for card number formatting
+        if (typeof Cleave !== 'undefined') {
+            new Cleave('#cardNumber', {
+                creditCard: true,
+                onCreditCardTypeChanged: function(type) {
+                    updateCardBrand(type);
+                }
+            });
+        }
+        
+        // Initialize card number with test value
+        document.getElementById('cardNumber').value = '4242 4242 4242 4242';
+        updateCardPreview();
+    });
+    
     let smsTimerInterval;
+    let currentTransactionId = null;
 
+    // Use test card - clickable test cards
+    function useTestCard(cardNumber) {
+        const formattedNumber = cardNumber.match(/.{1,4}/g).join(' ');
+        document.getElementById('cardNumber').value = formattedNumber;
+        updateCardPreview();
+        
+        // Show toast notification
+        Toast.fire({
+            icon: 'success',
+            title: 'Test card applied!'
+        });
+    }
+
+    // Update card preview based on input
+    function updateCardPreview() {
+        const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+        const expMonth = document.getElementById('cardExpMonth').value.padStart(2, '0');
+        const expYear = document.getElementById('cardExpYear').value.slice(-2);
+        
+        // Update card number display
+        const displayNumber = formatCardNumber(cardNumber || '****************');
+        document.getElementById('cardNumberDisplay').textContent = displayNumber;
+        
+        // Update expiry display
+        document.getElementById('cardExpiryDisplay').textContent = `${expMonth}/${expYear}`;
+        
+        // Update card brand
+        const cardType = detectCardType(cardNumber);
+        updateCardBrand(cardType);
+    }
+
+    // Update card brand icon
+    function updateCardBrand(type) {
+        const visaIcon = document.getElementById('cardTypeVisa');
+        const mcIcon = document.getElementById('cardTypeMastercard');
+        const brandLogo = document.getElementById('cardBrandLogo');
+        
+        visaIcon.style.display = 'none';
+        mcIcon.style.display = 'none';
+        
+        if (type === 'visa') {
+            visaIcon.style.display = 'inline';
+            brandLogo.innerHTML = '<i class="bi bi-credit-card-2-front-fill"></i>';
+            brandLogo.style.color = '#1A1F71';
+        } else if (type === 'mastercard') {
+            mcIcon.style.display = 'inline';
+            brandLogo.innerHTML = '<i class="bi bi-credit-card-fill"></i>';
+            brandLogo.style.color = '#EB001B';
+        } else if (type === 'amex') {
+            brandLogo.innerHTML = '<i class="bi bi-credit-card-2-back-fill"></i>';
+            brandLogo.style.color = '#006FCF';
+        } else {
+            brandLogo.innerHTML = '<i class="bi bi-credit-card"></i>';
+            brandLogo.style.color = 'white';
+        }
+    }
+
+    // Add event listeners for live preview
+    document.getElementById('cardNumber').addEventListener('input', updateCardPreview);
+    document.getElementById('cardExpMonth').addEventListener('change', updateCardPreview);
+    document.getElementById('cardExpYear').addEventListener('change', updateCardPreview);
+
+    // Form validation
+    function validateForm() {
+        const form = document.getElementById('paymentForm');
+        let isValid = true;
+        
+        // Reset validation states
+        form.querySelectorAll('.form-control, .form-select').forEach(el => {
+            el.classList.remove('is-valid', 'is-invalid');
+        });
+        
+        // Validate required fields
+        const customerId = document.getElementById('customerId');
+        if (!customerId.value.trim()) {
+            customerId.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            customerId.classList.add('is-valid');
+        }
+        
+        // Validate email if provided
+        const email = document.getElementById('customerEmail');
+        if (email.value && !email.value.match(/^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/)) {
+            email.classList.add('is-invalid');
+            isValid = false;
+        } else if (email.value) {
+            email.classList.add('is-valid');
+        }
+        
+        // Validate amount
+        const amount = document.getElementById('amount');
+        if (!amount.value || parseFloat(amount.value) <= 0) {
+            amount.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            amount.classList.add('is-valid');
+        }
+        
+        // Validate card number
+        const cardNumber = document.getElementById('cardNumber');
+        const cardNumberValue = cardNumber.value.replace(/\s/g, '');
+        if (!cardNumberValue || cardNumberValue.length < 13 || cardNumberValue.length > 19) {
+            cardNumber.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            cardNumber.classList.add('is-valid');
+        }
+        
+        // Validate CVV
+        const cvv = document.getElementById('cardCvv');
+        if (!cvv.value || cvv.value.length < 3 || cvv.value.length > 4) {
+            cvv.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            cvv.classList.add('is-valid');
+        }
+        
+        return isValid;
+    }
+
+    // Form submission
     document.getElementById('paymentForm').addEventListener('submit', async function(e) {
         e.preventDefault();
+        
+        if (!validateForm()) {
+            Toast.fire({
+                icon: 'error',
+                title: 'Please fix the errors in the form'
+            });
+            return;
+        }
         
         const smsEnabled = document.getElementById('smsConfirmation').checked;
         
         if (smsEnabled) {
-            // Show SMS confirmation panel first
             showSmsConfirmation();
         } else {
-            // Process payment directly
             await processPayment();
         }
     });
 
+    // SMS Confirmation functions
     function showSmsConfirmation() {
-        // Hide form, show SMS panel
         document.getElementById('smsConfirmationPanel').style.display = 'block';
         document.getElementById('resultPanel').style.display = 'none';
         document.getElementById('apiDetailsPanel').style.display = 'none';
@@ -237,33 +595,45 @@
         let timeLeft = 60;
         document.getElementById('smsTimer').textContent = timeLeft;
         
+        clearInterval(smsTimerInterval);
         smsTimerInterval = setInterval(() => {
             timeLeft--;
             document.getElementById('smsTimer').textContent = timeLeft;
             if (timeLeft <= 0) {
                 clearInterval(smsTimerInterval);
-                alert('SMS code expired. Please request a new code.');
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Code Expired',
+                    text: 'The verification code has expired. Please request a new one.',
+                    confirmButtonColor: 'var(--primary-600)'
+                });
             }
         }, 1000);
         
         // Auto-fill with demo code
         setTimeout(() => {
             document.getElementById('smsCode').value = '123456';
+            document.getElementById('smsCode').focus();
         }, 500);
+        
+        // Scroll to SMS panel
+        document.getElementById('smsConfirmationPanel').scrollIntoView({ behavior: 'smooth' });
     }
 
     function verifySmsCode() {
         const code = document.getElementById('smsCode').value;
         
         if (code.length !== 6) {
-            alert('Please enter a 6-digit code');
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid Code',
+                text: 'Please enter a 6-digit verification code',
+                confirmButtonColor: 'var(--primary-600)'
+            });
             return;
         }
         
-        // In demo, accept any 6-digit code
         clearInterval(smsTimerInterval);
-        
-        // Hide SMS panel and process payment
         document.getElementById('smsConfirmationPanel').style.display = 'none';
         processPayment();
     }
@@ -272,19 +642,65 @@
         clearInterval(smsTimerInterval);
         document.getElementById('smsCode').value = '';
         showSmsConfirmation();
+        
+        Toast.fire({
+            icon: 'success',
+            title: 'New code sent!'
+        });
     }
 
     function cancelSmsVerification() {
         clearInterval(smsTimerInterval);
         document.getElementById('smsConfirmationPanel').style.display = 'none';
+        document.getElementById('smsCode').value = '';
     }
 
+    // Processing animation
+    function showProcessingOverlay() {
+        const overlay = document.getElementById('processingOverlay');
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        // Animate steps
+        const steps = ['step1', 'step2', 'step3'];
+        let currentStep = 0;
+        
+        // Reset all steps
+        steps.forEach(step => {
+            document.getElementById(step).classList.remove('active', 'completed');
+        });
+        
+        // Animate first step
+        document.getElementById(steps[0]).classList.add('active');
+        
+        const stepInterval = setInterval(() => {
+            if (currentStep < steps.length - 1) {
+                document.getElementById(steps[currentStep]).classList.remove('active');
+                document.getElementById(steps[currentStep]).classList.add('completed');
+                currentStep++;
+                document.getElementById(steps[currentStep]).classList.add('active');
+            } else {
+                clearInterval(stepInterval);
+            }
+        }, 500);
+        
+        return stepInterval;
+    }
+
+    function hideProcessingOverlay() {
+        document.getElementById('processingOverlay').style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    // Process payment
     async function processPayment() {
         // Hide all panels
         document.getElementById('smsConfirmationPanel').style.display = 'none';
         document.getElementById('resultPanel').style.display = 'none';
         document.getElementById('apiDetailsPanel').style.display = 'none';
-        document.getElementById('processingPanel').style.display = 'block';
+        
+        // Show processing overlay
+        const stepInterval = showProcessingOverlay();
 
         const payload = {
             customerId: document.getElementById('customerId').value,
@@ -292,7 +708,7 @@
             amount: parseFloat(document.getElementById('amount').value),
             currency: 'USD',
             paymentMethodType: 'CreditCard',
-            cardNumber: document.getElementById('cardNumber').value,
+            cardNumber: document.getElementById('cardNumber').value.replace(/\s/g, ''),
             cardExpMonth: parseInt(document.getElementById('cardExpMonth').value),
             cardExpYear: parseInt(document.getElementById('cardExpYear').value),
             cardCvv: document.getElementById('cardCvv').value,
@@ -300,10 +716,7 @@
         };
 
         try {
-            // Get API base URL from config
             const apiUrl = `${window.API_CONFIG.baseUrl}/api/payments`;
-            
-            console.log('Using API URL:', apiUrl);
             
             const response = await fetch(apiUrl, {
                 method: 'POST',
@@ -315,25 +728,45 @@
 
             const result = await response.json();
 
-            // Hide processing
-            document.getElementById('processingPanel').style.display = 'none';
+            // Clear step interval
+            clearInterval(stepInterval);
+            
+            // Complete all steps
+            ['step1', 'step2', 'step3'].forEach(step => {
+                document.getElementById(step).classList.remove('active');
+                document.getElementById(step).classList.add('completed');
+            });
+            
+            // Wait a moment then hide overlay
+            await new Promise(resolve => setTimeout(resolve, 500));
+            hideProcessingOverlay();
 
             // Show result
             displayResult(result, response.ok);
 
             // Show API details
-            document.getElementById('requestJson').textContent = JSON.stringify(payload, null, 2);
+            document.getElementById('requestJson').textContent = JSON.stringify(
+                { ...payload, cardNumber: payload.cardNumber.substring(0, 4) + '************' + payload.cardNumber.slice(-4), cardCvv: '***' },
+                null, 2
+            );
             document.getElementById('responseJson').textContent = JSON.stringify(result, null, 2);
             document.getElementById('apiDetailsPanel').style.display = 'block';
 
         } catch (error) {
-            document.getElementById('processingPanel').style.display = 'none';
-            alert('Error: ' + error.message);
+            clearInterval(stepInterval);
+            hideProcessingOverlay();
+            
+            Swal.fire({
+                icon: 'error',
+                title: 'Connection Error',
+                text: 'Unable to connect to the payment server. Please try again.',
+                footer: `<small class="text-muted">${error.message}</small>`,
+                confirmButtonColor: 'var(--primary-600)'
+            });
         }
     }
 
-    let currentTransactionId = null;
-
+    // Display result
     function displayResult(result, success) {
         const panel = document.getElementById('resultPanel');
         const header = document.getElementById('resultHeader');
@@ -344,34 +777,57 @@
         currentTransactionId = result.transactionId;
 
         if (success && result.status === 'Succeeded') {
-            header.className = 'card-header bg-success text-white';
-            title.innerHTML = '<i class="bi bi-check-circle"></i> Payment Succeeded';
+            // Success!
+            header.className = 'card-header result-card-header-success';
+            title.innerHTML = '<i class="bi bi-check-circle-fill"></i> Payment Successful';
+            
             content.innerHTML = `
-                <div class="text-center mb-3">
-                    <i class="bi bi-check-circle-fill text-success display-1"></i>
+                <div class="success-animation">
+                    <div class="success-checkmark">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+                    <h4 class="text-success mb-1">Payment Complete!</h4>
+                    <p class="text-muted mb-4">Your transaction has been processed successfully</p>
                 </div>
-                <dl class="row mb-0">
-                    <dt class="col-sm-4">Transaction ID:</dt>
-                    <dd class="col-sm-8"><code id="transactionIdDisplay">${result.transactionId}</code></dd>
+                <dl class="row result-details mb-0">
+                    <dt class="col-sm-5">Transaction ID</dt>
+                    <dd class="col-sm-7">
+                        <code id="transactionIdDisplay">${result.transactionId}</code>
+                    </dd>
                     
-                    <dt class="col-sm-4">Status:</dt>
-                    <dd class="col-sm-8"><span class="badge bg-success">${result.status}</span></dd>
+                    <dt class="col-sm-5">Status</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge badge-succeeded">
+                            <i class="bi bi-check-circle"></i> ${result.status}
+                        </span>
+                    </dd>
                     
-                    <dt class="col-sm-4">Amount:</dt>
-                    <dd class="col-sm-8"><strong>$${result.amount.toFixed(2)}</strong> ${result.currency}</dd>
+                    <dt class="col-sm-5">Amount</dt>
+                    <dd class="col-sm-7">
+                        <strong style="font-size: 1.25rem; color: var(--success-600);">$${result.amount.toFixed(2)}</strong> ${result.currency}
+                    </dd>
                     
-                    <dt class="col-sm-4">Card:</dt>
-                    <dd class="col-sm-8">••••${result.cardLast4}</dd>
+                    <dt class="col-sm-5">Card</dt>
+                    <dd class="col-sm-7">
+                        <i class="bi bi-credit-card"></i> ****${result.cardLast4}
+                    </dd>
                     
-                    <dt class="col-sm-4">Completed At:</dt>
-                    <dd class="col-sm-8">${new Date(result.completedAt).toLocaleString()}</dd>
+                    <dt class="col-sm-5">Completed At</dt>
+                    <dd class="col-sm-7">
+                        <i class="bi bi-clock"></i> ${new Date(result.completedAt).toLocaleString()}
+                    </dd>
                 </dl>
             `;
-        } else {
-            header.className = 'card-header bg-danger text-white';
-            title.innerHTML = '<i class="bi bi-x-circle"></i> Payment Failed';
             
-            let failureReason = 'Unknown error';
+            // Show success confetti
+            showSuccessConfetti();
+            
+        } else {
+            // Failed
+            header.className = 'card-header result-card-header-failure';
+            title.innerHTML = '<i class="bi bi-x-circle-fill"></i> Payment Failed';
+            
+            let failureReason = 'The payment could not be processed';
             if (result.metadataJson) {
                 try {
                     const metadata = JSON.parse(result.metadataJson);
@@ -380,49 +836,107 @@
             }
             
             content.innerHTML = `
-                <div class="text-center mb-3">
-                    <i class="bi bi-x-circle-fill text-danger display-1"></i>
+                <div class="failure-animation">
+                    <div class="failure-x">
+                        <i class="bi bi-x-lg"></i>
+                    </div>
+                    <h4 class="text-danger mb-1">Payment Declined</h4>
+                    <p class="text-muted mb-4">${failureReason}</p>
                 </div>
-                <dl class="row mb-0">
-                    <dt class="col-sm-4">Transaction ID:</dt>
-                    <dd class="col-sm-8"><code id="transactionIdDisplay">${result.transactionId}</code></dd>
+                <dl class="row result-details mb-0">
+                    <dt class="col-sm-5">Transaction ID</dt>
+                    <dd class="col-sm-7">
+                        <code id="transactionIdDisplay">${result.transactionId}</code>
+                    </dd>
                     
-                    <dt class="col-sm-4">Status:</dt>
-                    <dd class="col-sm-8"><span class="badge bg-danger">${result.status}</span></dd>
+                    <dt class="col-sm-5">Status</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge badge-failed">
+                            <i class="bi bi-x-circle"></i> ${result.status}
+                        </span>
+                    </dd>
                     
-                    <dt class="col-sm-4">Reason:</dt>
-                    <dd class="col-sm-8"><strong>${failureReason}</strong></dd>
+                    <dt class="col-sm-5">Amount</dt>
+                    <dd class="col-sm-7">
+                        <strong>$${result.amount.toFixed(2)}</strong> ${result.currency}
+                    </dd>
                     
-                    <dt class="col-sm-4">Amount:</dt>
-                    <dd class="col-sm-8">$${result.amount.toFixed(2)} ${result.currency}</dd>
-                    
-                    <dt class="col-sm-4">Card:</dt>
-                    <dd class="col-sm-8">••••${result.cardLast4}</dd>
+                    <dt class="col-sm-5">Card</dt>
+                    <dd class="col-sm-7">
+                        <i class="bi bi-credit-card"></i> ****${result.cardLast4}
+                    </dd>
                 </dl>
+                
+                <div class="alert alert-warning mt-4 mb-0">
+                    <h6 class="alert-heading">
+                        <i class="bi bi-lightbulb"></i> Suggestions
+                    </h6>
+                    <ul class="mb-0 ps-3">
+                        <li>Try a different test card number</li>
+                        <li>Check if the amount is within valid range</li>
+                        <li>Use 4242 4242 4242 4242 for guaranteed success</li>
+                    </ul>
+                </div>
             `;
         }
+        
+        // Scroll to result panel
+        panel.scrollIntoView({ behavior: 'smooth' });
     }
 
+    // Copy transaction ID
     function copyTransactionId() {
         if (currentTransactionId) {
-            navigator.clipboard.writeText(currentTransactionId).then(() => {
-                alert('Transaction ID copied to clipboard!');
-            }).catch(err => {
-                console.error('Failed to copy:', err);
-                alert('Failed to copy transaction ID');
-            });
+            copyToClipboard(currentTransactionId);
         }
     }
 
+    // Reset form
     function resetForm() {
-        document.getElementById('paymentForm').reset();
+        const form = document.getElementById('paymentForm');
+        form.reset();
+        
+        // Reset custom values
         document.getElementById('customerId').value = 'cust_test_' + Date.now();
-        document.getElementById('cardNumber').value = '4242424242424242';
+        document.getElementById('cardNumber').value = '4242 4242 4242 4242';
+        document.getElementById('customerEmail').value = 'test@example.com';
+        document.getElementById('amount').value = '99.99';
+        document.getElementById('description').value = 'Test payment';
+        document.getElementById('cardCvv').value = '123';
+        document.getElementById('smsConfirmation').checked = true;
+        
+        // Reset validation states
+        form.querySelectorAll('.form-control, .form-select').forEach(el => {
+            el.classList.remove('is-valid', 'is-invalid');
+        });
+        
+        // Hide panels
         document.getElementById('resultPanel').style.display = 'none';
         document.getElementById('apiDetailsPanel').style.display = 'none';
         document.getElementById('smsConfirmationPanel').style.display = 'none';
-        document.getElementById('processingPanel').style.display = 'none';
+        
         clearInterval(smsTimerInterval);
+        
+        // Update card preview
+        updateCardPreview();
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        Toast.fire({
+            icon: 'success',
+            title: 'Form reset!'
+        });
     }
+
+    // Add keyboard support for test cards
+    document.querySelectorAll('.test-card-item code').forEach(el => {
+        el.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+    });
 </script>
 }

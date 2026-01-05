@@ -4,87 +4,1621 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="api-base-url" content="@(Environment.GetEnvironmentVariable("API_BASE_URL") ?? "http://localhost:7222")" />
-    <title>@ViewData["Title"] - StrukPaymentGateway Admin</title>
+    <meta name="description" content="StrukPaymentGateway - Professional Payment Processing" />
+    <title>@ViewData["Title"] - StrukPaymentGateway</title>
+    
+    <!-- Bootstrap 5.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- SweetAlert2 for beautiful alerts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+    <!-- Google Fonts - Inter for professional typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Config.js -->
     <script src="/config.js"></script>
+    
     <style>
-        body { background-color: #f8f9fa; }
+        /* ============================================
+           CSS Custom Properties (Design System)
+           ============================================ */
+        :root {
+            /* Primary Colors - Professional Blue */
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-200: #bfdbfe;
+            --primary-300: #93c5fd;
+            --primary-400: #60a5fa;
+            --primary-500: #3b82f6;
+            --primary-600: #2563eb;
+            --primary-700: #1d4ed8;
+            --primary-800: #1e40af;
+            --primary-900: #1e3a8a;
+            
+            /* Success Colors */
+            --success-50: #f0fdf4;
+            --success-100: #dcfce7;
+            --success-500: #22c55e;
+            --success-600: #16a34a;
+            --success-700: #15803d;
+            
+            /* Danger Colors */
+            --danger-50: #fef2f2;
+            --danger-100: #fee2e2;
+            --danger-500: #ef4444;
+            --danger-600: #dc2626;
+            --danger-700: #b91c1c;
+            
+            /* Warning Colors */
+            --warning-50: #fffbeb;
+            --warning-100: #fef3c7;
+            --warning-500: #f59e0b;
+            --warning-600: #d97706;
+            
+            /* Neutral Colors */
+            --neutral-50: #f9fafb;
+            --neutral-100: #f3f4f6;
+            --neutral-200: #e5e7eb;
+            --neutral-300: #d1d5db;
+            --neutral-400: #9ca3af;
+            --neutral-500: #6b7280;
+            --neutral-600: #4b5563;
+            --neutral-700: #374151;
+            --neutral-800: #1f2937;
+            --neutral-900: #111827;
+            
+            /* Sidebar Colors */
+            --sidebar-bg: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            --sidebar-hover: rgba(59, 130, 246, 0.1);
+            --sidebar-active: linear-gradient(90deg, var(--primary-600) 0%, var(--primary-500) 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius: 0.5rem;
+            --radius-md: 0.625rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Typography */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+
+        /* ============================================
+           Base Styles
+           ============================================ */
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(135deg, var(--neutral-50) 0%, var(--neutral-100) 100%);
+            color: var(--neutral-800);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        code, pre, .font-mono {
+            font-family: var(--font-mono);
+        }
+
+        /* ============================================
+           Sidebar Styles
+           ============================================ */
         .sidebar {
             min-height: 100vh;
-            background-color: #212529;
+            background: var(--sidebar-bg);
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            z-index: 1000;
+            transition: transform var(--transition-slow);
         }
+        
+        .sidebar-brand {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-brand h4 {
+            color: white;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+        }
+        
+        .sidebar-brand .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--sidebar-active);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        
+        .sidebar .nav {
+            padding: 1rem 0.75rem;
+        }
+        
+        .sidebar .nav-item {
+            margin-bottom: 0.25rem;
+        }
+        
         .sidebar .nav-link {
-            color: #adb5bd;
+            color: var(--neutral-400);
             padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
         }
+        
+        .sidebar .nav-link i {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+        
         .sidebar .nav-link:hover {
-            color: #fff;
-            background-color: #343a40;
+            color: white;
+            background: var(--sidebar-hover);
+            transform: translateX(4px);
         }
+        
         .sidebar .nav-link.active {
-            color: #fff;
-            background-color: #0d6efd;
+            color: white;
+            background: var(--sidebar-active);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
         }
+        
+        .sidebar .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            background: white;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-footer .version-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            color: var(--neutral-400);
+            font-size: 0.75rem;
+        }
+
+        /* ============================================
+           Main Content Area
+           ============================================ */
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+            padding: 2rem;
+            transition: margin-left var(--transition-slow);
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+        
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--neutral-900);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .page-header h1 i {
+            color: var(--primary-500);
+        }
+
+        /* ============================================
+           Card Styles
+           ============================================ */
+        .card {
+            border: none;
+            border-radius: var(--radius-xl);
+            background: white;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid var(--neutral-100);
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .card-header.card-header-primary {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+            color: white;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* ============================================
+           Statistics Cards
+           ============================================ */
         .stat-card {
-            transition: transform 0.2s;
+            border-radius: var(--radius-xl);
+            transition: all var(--transition);
+            overflow: hidden;
+            position: relative;
         }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--stat-color, var(--primary-500));
+        }
+        
         .stat-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
         }
-        .badge-pending { background-color: #ffc107; }
-        .badge-processing { background-color: #17a2b8; }
-        .badge-succeeded { background-color: #28a745; }
-        .badge-failed { background-color: #dc3545; }
+        
+        .stat-card .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .stat-card.stat-primary { --stat-color: var(--primary-500); }
+        .stat-card.stat-primary .stat-icon { background: var(--primary-50); color: var(--primary-600); }
+        
+        .stat-card.stat-success { --stat-color: var(--success-500); }
+        .stat-card.stat-success .stat-icon { background: var(--success-50); color: var(--success-600); }
+        
+        .stat-card.stat-danger { --stat-color: var(--danger-500); }
+        .stat-card.stat-danger .stat-icon { background: var(--danger-50); color: var(--danger-600); }
+        
+        .stat-card.stat-info { --stat-color: #06b6d4; }
+        .stat-card.stat-info .stat-icon { background: #ecfeff; color: #0891b2; }
+        
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--neutral-900);
+            line-height: 1.2;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--neutral-500);
+            font-weight: 500;
+        }
+
+        /* ============================================
+           Form Styles
+           ============================================ */
+        .form-label {
+            font-weight: 500;
+            color: var(--neutral-700);
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid var(--neutral-200);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            font-size: 0.9375rem;
+            transition: all var(--transition);
+            background-color: white;
+        }
+        
+        .form-control:hover, .form-select:hover {
+            border-color: var(--neutral-300);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 4px var(--primary-100);
+            outline: none;
+        }
+        
+        .form-control.is-valid {
+            border-color: var(--success-500);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2322c55e' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+        }
+        
+        .form-control.is-invalid {
+            border-color: var(--danger-500);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='%23ef4444'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke='%23fff' stroke-width='1' d='M4 4l4 4m0-4l-4 4'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+        }
+        
+        .form-control.is-invalid:focus {
+            box-shadow: 0 0 0 4px var(--danger-100);
+        }
+        
+        .invalid-feedback {
+            font-size: 0.8125rem;
+            color: var(--danger-600);
+            margin-top: 0.375rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .form-text {
+            font-size: 0.8125rem;
+            color: var(--neutral-500);
+            margin-top: 0.375rem;
+        }
+        
+        .input-group-text {
+            background: var(--neutral-100);
+            border: 2px solid var(--neutral-200);
+            border-right: none;
+            color: var(--neutral-600);
+        }
+        
+        /* Card Type Icons in Input */
+        .card-type-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all var(--transition);
+        }
+        
+        .card-type-icon.visible {
+            opacity: 1;
+        }
+        
+        .card-type-icon.visa { color: #1A1F71; }
+        .card-type-icon.mastercard { color: #EB001B; }
+        .card-type-icon.amex { color: #006FCF; }
+
+        /* ============================================
+           Button Styles
+           ============================================ */
+        .btn {
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-500) 0%, var(--success-600) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, var(--success-600) 0%, var(--success-700) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-500) 0%, var(--warning-600) 100%);
+            color: white;
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary-500);
+            color: var(--primary-600);
+            background: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary-50);
+            border-color: var(--primary-600);
+            color: var(--primary-700);
+        }
+        
+        .btn-outline-secondary {
+            border: 2px solid var(--neutral-300);
+            color: var(--neutral-600);
+            background: transparent;
+        }
+        
+        .btn-outline-secondary:hover {
+            background: var(--neutral-100);
+            border-color: var(--neutral-400);
+            color: var(--neutral-700);
+        }
+        
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8125rem;
+        }
+        
+        /* Button loading state */
+        .btn-loading {
+            position: relative;
+            pointer-events: none;
+        }
+        
+        .btn-loading .btn-text {
+            opacity: 0;
+        }
+        
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* ============================================
+           Badge Styles
+           ============================================ */
+        .badge {
+            font-weight: 600;
+            padding: 0.375rem 0.75rem;
+            border-radius: var(--radius);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        
+        .badge-pending {
+            background: var(--warning-100);
+            color: var(--warning-600);
+        }
+        
+        .badge-processing {
+            background: var(--primary-100);
+            color: var(--primary-700);
+            animation: pulse 2s infinite;
+        }
+        
+        .badge-succeeded {
+            background: var(--success-100);
+            color: var(--success-700);
+        }
+        
+        .badge-failed {
+            background: var(--danger-100);
+            color: var(--danger-700);
+        }
+
+        /* ============================================
+           Table Styles
+           ============================================ */
+        .table {
+            margin-bottom: 0;
+        }
+        
+        .table thead th {
+            background: var(--neutral-50);
+            border-bottom: 2px solid var(--neutral-200);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--neutral-600);
+            padding: 1rem 1.25rem;
+        }
+        
+        .table tbody td {
+            padding: 1rem 1.25rem;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--neutral-100);
+        }
+        
+        .table tbody tr {
+            transition: all var(--transition);
+        }
+        
+        .table tbody tr:hover {
+            background: var(--neutral-50);
+        }
+        
+        .table code {
+            background: var(--neutral-100);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            color: var(--primary-700);
+        }
+
+        /* ============================================
+           Alert Styles
+           ============================================ */
+        .alert {
+            border: none;
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.25rem;
+        }
+        
+        .alert-info {
+            background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);
+            color: var(--primary-800);
+            border-left: 4px solid var(--primary-500);
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, var(--success-50) 0%, var(--success-100) 100%);
+            color: var(--success-800);
+            border-left: 4px solid var(--success-500);
+        }
+        
+        .alert-warning {
+            background: linear-gradient(135deg, var(--warning-50) 0%, var(--warning-100) 100%);
+            color: #92400e;
+            border-left: 4px solid var(--warning-500);
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, var(--danger-50) 0%, var(--danger-100) 100%);
+            color: var(--danger-800);
+            border-left: 4px solid var(--danger-500);
+        }
+        
+        .alert-heading {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ============================================
+           Test Card Reference Box
+           ============================================ */
+        .test-cards-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            border: 1px solid #bae6fd;
+            margin-bottom: 2rem;
+        }
+        
+        .test-cards-box h5 {
+            color: var(--primary-800);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .test-card-item {
+            background: white;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--neutral-200);
+            transition: all var(--transition);
+        }
+        
+        .test-card-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .test-card-item code {
+            background: var(--primary-100);
+            color: var(--primary-800);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+        }
+        
+        .test-card-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--neutral-600);
+            margin-bottom: 0.25rem;
+        }
+
+        /* ============================================
+           Credit Card Visual
+           ============================================ */
+        .credit-card-preview {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1e3a5f 100%);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            max-width: 380px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .credit-card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+        
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 6px;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+        
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .card-number-display {
+            font-family: var(--font-mono);
+            font-size: 1.375rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .card-details-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .card-holder {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+        
+        .card-holder-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        
+        .card-expiry {
+            text-align: right;
+        }
+        
+        .card-expiry-label {
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+        
+        .card-expiry-value {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+        }
+        
+        .card-brand-logo {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2.5rem;
+            opacity: 0.9;
+        }
+
+        /* ============================================
+           Processing Animation
+           ============================================ */
+        .processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .processing-spinner {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+        
+        .processing-spinner::before,
+        .processing-spinner::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+        }
+        
+        .processing-spinner::before {
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(from 0deg, var(--primary-500), var(--primary-100), var(--primary-500));
+            animation: spin 1s linear infinite;
+        }
+        
+        .processing-spinner::after {
+            width: 70%;
+            height: 70%;
+            background: white;
+            top: 15%;
+            left: 15%;
+        }
+        
+        .processing-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.75rem;
+            color: var(--primary-600);
+            z-index: 1;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .processing-text {
+            margin-top: 2rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--neutral-800);
+        }
+        
+        .processing-subtext {
+            color: var(--neutral-500);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        
+        .processing-steps {
+            margin-top: 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .processing-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.4;
+            transition: all var(--transition);
+        }
+        
+        .processing-step.active {
+            opacity: 1;
+        }
+        
+        .processing-step.completed {
+            opacity: 1;
+        }
+        
+        .processing-step.completed .step-icon {
+            background: var(--success-500);
+            color: white;
+        }
+        
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--neutral-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all var(--transition);
+        }
+        
+        .processing-step.active .step-icon {
+            background: var(--primary-500);
+            color: white;
+            animation: pulse 1s ease-in-out infinite;
+        }
+        
+        .step-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--neutral-600);
+        }
+
+        /* ============================================
+           Success Animation
+           ============================================ */
+        .success-animation {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .success-checkmark {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--success-500) 0%, var(--success-600) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 40px rgba(34, 197, 94, 0.3);
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .success-checkmark i {
+            font-size: 3rem;
+            color: white;
+            animation: checkmark 0.4s ease-in-out 0.3s both;
+        }
+        
+        .failure-animation {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .failure-x {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--danger-500) 0%, var(--danger-600) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.3);
+            animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        
+        .failure-x i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        /* ============================================
+           Tooltip Styles
+           ============================================ */
+        .tooltip-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--neutral-200);
+            color: var(--neutral-600);
+            font-size: 0.75rem;
+            cursor: help;
+            margin-left: 0.5rem;
+            transition: all var(--transition);
+        }
+        
+        .tooltip-icon:hover {
+            background: var(--primary-100);
+            color: var(--primary-600);
+        }
+
+        /* ============================================
+           Empty State
+           ============================================ */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .empty-state-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--neutral-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .empty-state-icon i {
+            font-size: 2.5rem;
+            color: var(--neutral-400);
+        }
+        
+        .empty-state h5 {
+            font-weight: 600;
+            color: var(--neutral-700);
+            margin-bottom: 0.5rem;
+        }
+        
+        .empty-state p {
+            color: var(--neutral-500);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           Pagination Styles
+           ============================================ */
+        .pagination {
+            gap: 0.25rem;
+        }
+        
+        .page-link {
+            border: none;
+            border-radius: var(--radius);
+            padding: 0.5rem 0.875rem;
+            color: var(--neutral-600);
+            font-weight: 500;
+            transition: all var(--transition);
+        }
+        
+        .page-link:hover {
+            background: var(--primary-50);
+            color: var(--primary-600);
+        }
+        
+        .page-item.active .page-link {
+            background: var(--primary-500);
+            color: white;
+        }
+        
+        .page-item.disabled .page-link {
+            background: transparent;
+            color: var(--neutral-300);
+        }
+
+        /* ============================================
+           SMS Verification Styles
+           ============================================ */
+        .sms-verification {
+            background: linear-gradient(135deg, var(--warning-50) 0%, var(--warning-100) 100%);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .sms-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--warning-500) 0%, var(--warning-600) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            animation: vibrate 0.3s ease-in-out infinite;
+        }
+        
+        .sms-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .sms-code-input {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            letter-spacing: 0.75em;
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid var(--warning-500);
+            border-radius: var(--radius-lg);
+            background: white;
+        }
+        
+        .sms-code-input:focus {
+            border-color: var(--warning-600);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+        }
+        
+        .sms-timer {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius);
+            font-weight: 500;
+            color: var(--neutral-700);
+        }
+
+        /* ============================================
+           Animations
+           ============================================ */
+        @@keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @@keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @@keyframes scaleIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        
+        @@keyframes checkmark {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        
+        @@keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        @@keyframes vibrate {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @@keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        .animate-slide-in-right {
+            animation: slideInRight 0.5s ease-out forwards;
+        }
+        
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+        .animate-delay-4 { animation-delay: 0.4s; }
+
+        /* ============================================
+           API Details Tab Styles
+           ============================================ */
+        .api-details-card .nav-tabs {
+            border: none;
+            background: var(--neutral-100);
+            border-radius: var(--radius) var(--radius) 0 0;
+            padding: 0.5rem;
+        }
+        
+        .api-details-card .nav-tabs .nav-link {
+            border: none;
+            border-radius: var(--radius);
+            color: var(--neutral-600);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: all var(--transition);
+        }
+        
+        .api-details-card .nav-tabs .nav-link.active {
+            background: white;
+            color: var(--primary-600);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .api-details-card pre {
+            background: var(--neutral-900);
+            color: #e2e8f0;
+            border-radius: 0 0 var(--radius) var(--radius);
+            padding: 1.5rem;
+            margin: 0;
+            font-size: 0.8125rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+        
+        .api-details-card pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* ============================================
+           Responsive Styles
+           ============================================ */
+        @@media (max-width: 991.98px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .mobile-header {
+                display: flex !important;
+                position: sticky;
+                top: 0;
+                z-index: 999;
+                background: white;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+        }
+        
+        @@media (min-width: 992px) {
+            .mobile-header {
+                display: none !important;
+            }
+        }
+        
+        @@media (max-width: 767.98px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .stat-card {
+                margin-bottom: 1rem;
+            }
+            
+            .credit-card-preview {
+                max-width: 100%;
+            }
+            
+            .card-number-display {
+                font-size: 1.125rem;
+            }
+            
+            .processing-steps {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .test-cards-box .row > div {
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        /* ============================================
+           Scrollbar Styles
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--neutral-100);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--neutral-300);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neutral-400);
+        }
+
+        /* ============================================
+           Mobile Sidebar Toggle
+           ============================================ */
+        .sidebar-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition);
+        }
+        
+        .sidebar-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================================
+           Card Input Group Styling
+           ============================================ */
+        .card-input-wrapper {
+            position: relative;
+        }
+        
+        .card-input-wrapper .form-control {
+            padding-right: 3.5rem;
+        }
+        
+        .card-brand-indicator {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-brand-indicator img {
+            height: 24px;
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+        
+        .card-brand-indicator img.active {
+            opacity: 1;
+        }
+
+        /* ============================================
+           Transaction Result Styles
+           ============================================ */
+        .result-card {
+            overflow: hidden;
+        }
+        
+        .result-card-header-success {
+            background: linear-gradient(135deg, var(--success-500) 0%, var(--success-600) 100%);
+            color: white;
+        }
+        
+        .result-card-header-failure {
+            background: linear-gradient(135deg, var(--danger-500) 0%, var(--danger-600) 100%);
+            color: white;
+        }
+        
+        .result-details dt {
+            color: var(--neutral-500);
+            font-weight: 500;
+            font-size: 0.8125rem;
+        }
+        
+        .result-details dd {
+            color: var(--neutral-800);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        /* ============================================
+           Focus States for Accessibility
+           ============================================ */
+        *:focus-visible {
+            outline: 2px solid var(--primary-500);
+            outline-offset: 2px;
+        }
+        
+        .btn:focus-visible {
+            box-shadow: 0 0 0 4px var(--primary-200);
+        }
+        
+        /* Skip to main content link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-600);
+            color: white;
+            padding: 8px 16px;
+            z-index: 10000;
+            transition: top var(--transition);
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
     </style>
 </head>
 <body>
-    <div class="container-fluid">
-        <div class="row">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Mobile Header -->
+    <div class="mobile-header d-flex align-items-center justify-content-between">
+        <button class="btn btn-sm btn-outline-secondary" onclick="toggleSidebar()" aria-label="Toggle navigation menu">
+            <i class="bi bi-list"></i>
+        </button>
+        <span class="fw-bold"><i class="bi bi-credit-card-fill text-primary"></i> StrukPayment</span>
+        <div style="width: 40px;"></div>
+    </div>
+    
+    <!-- Sidebar Backdrop -->
+    <div class="sidebar-backdrop" onclick="toggleSidebar()"></div>
+    
+    <div class="container-fluid p-0">
+        <div class="d-flex">
             <!-- Sidebar -->
-            <nav class="col-md-2 col-lg-2 d-md-block sidebar px-0">
-                <div class="position-sticky pt-3">
-                    <div class="text-center mb-4">
-                        <h4 class="text-white">
-                            <i class="bi bi-credit-card-fill"></i> StrukPayment
-                        </h4>
-                    </div>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewData["Page"]?.ToString() == "Dashboard" ? "active" : "")" href="/Admin">
-                                <i class="bi bi-speedometer2"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewData["Page"]?.ToString() == "Transactions" ? "active" : "")" href="/Admin/Transactions">
-                                <i class="bi bi-list-ul"></i> Transactions
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewData["Page"]?.ToString() == "TestPayment" ? "active" : "")" href="/Admin/TestPayment">
-                                <i class="bi bi-credit-card-2-front"></i> Test Payment
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="px-3 mt-5">
-                        <hr class="text-white-50">
-                        <small class="text-white-50">
-                            <i class="bi bi-info-circle"></i> MVP Version 1.0
-                        </small>
+            <nav class="sidebar" role="navigation" aria-label="Main navigation">
+                <div class="sidebar-brand">
+                    <h4>
+                        <span class="brand-icon">
+                            <i class="bi bi-credit-card-fill"></i>
+                        </span>
+                        StrukPayment
+                    </h4>
+                </div>
+                <ul class="nav flex-column" role="menubar">
+                    <li class="nav-item" role="none">
+                        <a class="nav-link @(ViewData["Page"]?.ToString() == "Dashboard" ? "active" : "")" 
+                           href="/Admin"
+                           role="menuitem"
+                           aria-current="@(ViewData["Page"]?.ToString() == "Dashboard" ? "page" : "false")">
+                            <i class="bi bi-speedometer2" aria-hidden="true"></i> 
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a class="nav-link @(ViewData["Page"]?.ToString() == "Transactions" ? "active" : "")" 
+                           href="/Admin/Transactions"
+                           role="menuitem"
+                           aria-current="@(ViewData["Page"]?.ToString() == "Transactions" ? "page" : "false")">
+                            <i class="bi bi-list-ul" aria-hidden="true"></i> 
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a class="nav-link @(ViewData["Page"]?.ToString() == "TestPayment" ? "active" : "")" 
+                           href="/Admin/TestPayment"
+                           role="menuitem"
+                           aria-current="@(ViewData["Page"]?.ToString() == "TestPayment" ? "page" : "false")">
+                            <i class="bi bi-credit-card-2-front" aria-hidden="true"></i> 
+                            <span>Test Payment</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="sidebar-footer">
+                    <div class="version-badge">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                        <span>MVP v1.0</span>
                     </div>
                 </div>
             </nav>
 
             <!-- Main content -->
-            <main class="col-md-10 ms-sm-auto col-lg-10 px-md-4">
-                <div class="pt-3 pb-2 mb-3">
-                    @RenderBody()
-                </div>
+            <main id="main-content" class="main-content flex-grow-1" role="main">
+                @RenderBody()
             </main>
         </div>
     </div>
 
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Cleave.js for input formatting -->
+    <script src="https://cdn.jsdelivr.net/npm/cleave.js@1.6.0/dist/cleave.min.js"></script>
+    
+    <!-- Global Scripts -->
+    <script>
+        // Mobile sidebar toggle
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('show');
+            document.querySelector('.sidebar-backdrop').classList.toggle('show');
+            document.body.style.overflow = document.querySelector('.sidebar').classList.contains('show') ? 'hidden' : '';
+        }
+        
+        // Close sidebar on resize to desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 992) {
+                document.querySelector('.sidebar').classList.remove('show');
+                document.querySelector('.sidebar-backdrop').classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Custom toast notifications
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
+        
+        // Success confetti animation
+        function showSuccessConfetti() {
+            const duration = 3000;
+            const animationEnd = Date.now() + duration;
+            const colors = ['#22c55e', '#16a34a', '#4ade80', '#86efac'];
+            
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < animationEnd) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+        
+        // Card type detection
+        function detectCardType(number) {
+            const patterns = {
+                visa: /^4/,
+                mastercard: /^5[1-5]|^2[2-7]/,
+                amex: /^3[47]/,
+                discover: /^6(?:011|5)/
+            };
+            
+            for (const [type, pattern] of Object.entries(patterns)) {
+                if (pattern.test(number)) {
+                    return type;
+                }
+            }
+            return null;
+        }
+        
+        // Format card number for display
+        function formatCardNumber(number) {
+            const cleaned = number.replace(/\s/g, '');
+            const groups = cleaned.match(/.{1,4}/g) || [];
+            return groups.join(' ');
+        }
+        
+        // Copy to clipboard utility
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                Toast.fire({
+                    icon: 'success',
+                    title: 'Copied to clipboard!'
+                });
+            } catch (err) {
+                Toast.fire({
+                    icon: 'error',
+                    title: 'Failed to copy'
+                });
+            }
+        }
+    </script>
+    
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
